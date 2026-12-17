@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karamanlastik.com/sitemap.xml

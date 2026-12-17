@@ -1,0 +1,16 @@
+Fotoğraflar Unsplash lisansı ile kullanılmıştır (ticari kullanım serbest, atıf zorunlu değil): https://unsplash.com/license
+
+lastik-teker.webp (img/)  https://unsplash.com/photos/a-car-wheel-with-a-tire-and-rim-Fhr4DnjZ9mM  (dekupe edildi, göbek kapağı değiştirildi)
+kaliper-kirmizi          https://unsplash.com/photos/black-car-wheel-with-red-caliper-ZTl9vrLc-Bo
+yaz-yol                  https://unsplash.com/photos/grey-sports-car-driving-on-road-MPdl02hySb0
+kis-kar                  https://unsplash.com/photos/a-blue-car-covered-in-snow-on-a-snowy-day-jbk4nTO8YxU
+dort-mevsim-stok         https://unsplash.com/photos/stack-of-car-tires-with-one-alloy-wheel-on-top-Y_251QYX55Y
+suv-arazi                https://unsplash.com/photos/white-off-road-vehicle-parked-on-dirt-road-uavl8eFrgfQ
+ticari-van               https://unsplash.com/photos (1641199788912-9a7385a35c82)
+usta-lastik              https://unsplash.com/photos/a-man-working-on-a-tire-in-a-garage-9uHal2Dd9aE
+dukkan-raf               https://unsplash.com/photos/person-stacking-tires-in-auto-shop-zabS4vKbCuM
+garaj-lastik             https://unsplash.com/photos/a-garage-filled-with-lots-of-tires-and-tires-yco_GvbOwOE
+dis-desen                https://unsplash.com/photos/four-vehicle-tires--gqb3xbGa5Y
+lastik-cesit             https://unsplash.com/photos/assorted-verhicle-tire-lot-ud0twV98uvg
+
+İşletmenin kendi fotoğrafları geldiğinde aynı dosya adlarıyla değiştirilebilir (1600 px ve -800 px sürümleri).
