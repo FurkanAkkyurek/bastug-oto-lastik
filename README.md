@@ -66,5 +66,6 @@ Değişiklikten sonra: `php artisan config:cache`
 
 - Giriş (Silent Velocity): açık zeminde lastik önce yandan görünür, kendi ekseninde dönerek yüzünü gösterir; arkasından dev "LASTİK" harfleri yükselir, sonra alt bilgi ve düğmeler belirir. Sayfa kaydırılınca lastik sağa yuvarlanarak çıkar.
 - Avelon bölümleri: koyu tam ekran fotoğraf kaydırdıkça yakınlaşarak oturur, sağ altta iki tonlu dev yazı; griden siyaha dolan metin; bulanıktan netleşen paragraf; aralarında dönen lastikler olan marka şeridi; alt kartlı "fleet" karuseli (fotoğraf perde gibi açılır).
+- 3D lastik sahnesi (Roadster 3D): `public/js/tire3d.js` + Three.js r128 (`public/js/vendor/three.min.js`, yerel). Koyu spot ışıklı sahnede gerçek zamanlı 3D lastik; bölüm sabitlenir, kaydırdıkça lastik yandan → çapraz → diş deseni görünümüne döner, arkada içi boş dev "BAŞTUĞ" yazısı kayar, zeminde parıltılar süzülür, son pozda iki yanda kontrol kartları belirir. WebGL yoksa ya da hareket azaltılmışsa sabit görsel ve alt alta metin gösterilir.
 - İç sayfalar: koyu fotoğraflı giriş, yavaş yakınlaşma ve paralaks; maskeden yükselen başlıklar.
 - `prefers-reduced-motion` açık kullanıcılarda animasyonlar kapanır.

@@ -95,6 +95,84 @@
     </div>
 </section>
 
+<section class="r3d" data-r3d aria-label="Lastik 3D tanıtım">
+    <div class="r3d__sticky">
+        <div class="r3d__spot" aria-hidden="true"></div>
+        <div class="r3d__outline" aria-hidden="true">BAŞTUĞ</div>
+        <canvas class="r3d__canvas" data-r3d-canvas aria-hidden="true"></canvas>
+        <img class="r3d__fallback" src="img/lastik-teker.webp" alt="" loading="lazy">
+
+        <div class="r3d__stage r3d__stage--a" data-r3d-stage="0">
+            <p class="r3d__kicker">Baştuğ Oto Lastik</p>
+            <h2 class="r3d__title"><span>Yolu</span><span>hissedin</span></h2>
+            <p class="r3d__sub">Her mevsim, her ebat, her marka.</p>
+            <a class="btn btn--light btn--sm" href="lastikler.html">Lastik seç</a>
+        </div>
+
+        <div class="r3d__stage r3d__stage--b" data-r3d-stage="1">
+            <p class="r3d__kicker">205/55 R16 · 91V</p>
+            <h2 class="r3d__title"><span>Yaz, kış</span><span>4 mevsim</span></h2>
+            <p class="r3d__sub">Islakta kısa fren, kuruda keskin tutuş, karda güven. Hangi lastiğin size uygun olduğunu birlikte seçelim.</p>
+            <dl class="r3d__stats">
+                <div><dt>30</dt><dd>marka</dd></div>
+                <div><dt>+7 °C</dt><dd>mevsim eşiği</dd></div>
+                <div><dt>1,6 mm</dt><dd>yasal diş sınırı</dd></div>
+            </dl>
+        </div>
+
+        <div class="r3d__stage r3d__stage--c" data-r3d-stage="2">
+            <div class="r3d__head">
+                <p class="r3d__kicker">Diş deseninden yanağa</p>
+                <h2 class="r3d__title r3d__title--center">Her açıdan kontrol</h2>
+            </div>
+                        <ul class="r3d__cards">
+                                    <li class="r3d__card" style="--i: 0">
+                        <span class="r3d__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+        </span>
+                        <strong>Diş derinliği</strong>
+                        <span>Yasal sınır 1,6 mm. Kış lastiğinde 4 mm altı tutuşu belirgin düşürür.</span>
+                    </li>
+                                    <li class="r3d__card" style="--i: 1">
+                        <span class="r3d__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 4.5 5 5-10 10h-5v-5l10-10Z"/><path d="m12 7 5 5M8 15l1 1"/></svg>
+        </span>
+                        <strong>Yanak</strong>
+                        <span>Çatlak, şişlik ya da kesik varsa lastik güvenli değildir.</span>
+                    </li>
+                                    <li class="r3d__card" style="--i: 2">
+                        <span class="r3d__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+                        <strong>Üretim tarihi</strong>
+                        <span>DOT kodunun son dört hanesi hafta ve yılı gösterir.</span>
+                    </li>
+                                    <li class="r3d__card" style="--i: 3">
+                        <span class="r3d__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8ZM19 8l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>
+        </span>
+                        <strong>Balans</strong>
+                        <span>Direksiyonda titreme, balansın bozulduğunu gösterir.</span>
+                    </li>
+                                    <li class="r3d__card" style="--i: 4">
+                        <span class="r3d__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="4" height="7" rx="1.5"/><rect x="17" y="3" width="4" height="7" rx="1.5"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/><path d="M7 6.5h10M12 6.5v11M7 17.5h10"/></svg>
+        </span>
+                        <strong>Rot</strong>
+                        <span>Tek taraftan yiyen lastik rot ayarı ister.</span>
+                    </li>
+                                    <li class="r3d__card" style="--i: 5">
+                        <span class="r3d__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>
+        </span>
+                        <strong>Basınç</strong>
+                        <span>Doğru değer kapı direğindeki etikette yazar.</span>
+                    </li>
+                            </ul>
+        </div>
+
+        <ol class="r3d__steps" aria-hidden="true">
+            <li data-r3d-dot="0"><span>01</span> Yol</li>
+            <li data-r3d-dot="1"><span>02</span> Mevsim</li>
+            <li data-r3d-dot="2"><span>03</span> Kontrol</li>
+        </ol>
+    </div>
+</section>
+
 
 <section class="drive" data-drive>
     <div class="drive__media">
@@ -588,5 +666,7 @@
     </a>
 
     <script src="js/site.js" defer></script>
+    <script src="js/vendor/three.min.js" defer></script>
+<script src="js/tire3d.js" defer></script>
 <script>document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(f.querySelector('.is-bad'))return;let n=f.querySelector('.qform__ok');if(!n){n=document.createElement('div');n.className='qform__ok';f.prepend(n)}n.textContent='Önizleme: canlı sitede bu talep işletmenin e-postasına gider.';}))</script></body>
 </html>

@@ -38,6 +38,8 @@
     </div>
 </section>
 
+@include('partials.showcase-3d')
+
 {{-- 2. Avelon girişi: koyu, tam ekran fotoğraf, sağ altta iki tonlu dev yazı --}}
 <section class="drive" data-drive>
     <div class="drive__media">
@@ -170,3 +172,8 @@
 @include('partials.location')
 
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/vendor/three.min.js') }}" defer></script>
+<script src="{{ asset('js/tire3d.js') }}?v=3.0.0" defer></script>
+@endpush
