@@ -72,36 +72,7 @@
         requestAnimationFrame(step);
     });
 
-    /* ---------- Ana sayfa girişi (Silent Velocity) ----------
-       Lastik önce yandan (diş tarafından) görünür, kendi ekseninde dönerek
-       yüzünü gösterir; dev başlık arkasından yükselir, alt bilgiler belirir. */
-    const hero = $('[data-hero]');
-    let heroReady = false;
-    let heroRot = 0;
-    if (hero) {
-        const stage = $('[data-hero-wheel]', hero);
-        const turn = $('.hero__turn', hero);
-        const img = $('.wheel img', hero);
-        const start = () => {
-            setTimeout(() => hero.classList.add('is-title'), RM ? 0 : 950);
-            setTimeout(() => { hero.classList.add('is-done'); body.classList.add('intro-done'); }, RM ? 0 : 1900);
-            tween(2300, p => {
-                const t = easeOut4(Math.min(1, p * 1.15));
-                turn.style.setProperty('--ry', (84 * (1 - t)).toFixed(2) + 'deg');
-                turn.style.setProperty('--s', (.86 + .14 * easeOut3(p)).toFixed(4));
-                heroRot = -300 * (1 - easeOut4(p));
-                img.style.setProperty('--rot', heroRot.toFixed(2) + 'deg');
-                stage.style.setProperty('--fs', (.15 + .85 * t).toFixed(3));
-            }).then(() => { heroReady = true; onScroll(); });
-        };
-        const loaded = img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; });
-        Promise.race([
-            Promise.all([loaded, document.fonts ? document.fonts.ready : null]),
-            new Promise(r => setTimeout(r, 1500)),
-        ]).then(start);
-    } else {
-        body.classList.add('intro-done');
-    }
+    body.classList.add('intro-done');
 
     /* ---------- İç sayfa girişleri ---------- */
     $$('[data-phero]').forEach(ph => {
@@ -139,15 +110,6 @@
         }
 
         if (!RM) {
-            // Hero: lastik sağa yuvarlanarak çıkar, başlık yavaşça kayar
-            if (hero && heroReady && y < vh * 1.3) {
-                const stage = $('[data-hero-wheel]', hero);
-                const r = (stage.offsetWidth || 400) / 2;
-                const x = Math.pow(y / vh, 1.35) * window.innerWidth * .75;
-                stage.style.setProperty('--x', x.toFixed(1) + 'px');
-                $('.wheel img', hero).style.setProperty('--rot', (heroRot + (x / r) * 57.2958).toFixed(2) + 'deg');
-                $('[data-hero-title]', hero).style.transform = `translate3d(0, ${(y * .3).toFixed(1)}px, 0)`;
-            }
             // Avelon: fotoğraf yaklaşarak oturur
             if (driveImg) {
                 const r = drive.getBoundingClientRect();
@@ -307,7 +269,7 @@
                 links.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id));
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        links.forEach(a => { const t = $(a.getAttribute('href')); if (t) jio.observe(t); });
+        links.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) jio.observe(t); });
     }
 
     /* ---------- Teklif formu ---------- */

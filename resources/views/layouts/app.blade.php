@@ -21,10 +21,11 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
     <link rel="apple-touch-icon" href="{{ asset('img/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     <link rel="preload" href="{{ asset('fonts/anton-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=4.1.0">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=5.0.0">
 
     @include('partials.schema')
 </head>
@@ -44,7 +45,7 @@
         <span>Hemen ara</span>
     </a>
 
-    <script src="{{ asset('js/site.js') }}?v=4.1.0" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=5.0.0" defer></script>
     @stack('scripts')
 </body>
 </html>

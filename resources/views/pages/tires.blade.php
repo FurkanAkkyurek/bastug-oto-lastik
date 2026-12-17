@@ -29,7 +29,7 @@
             <div class="cat__text">
                 <p class="eyebrow">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }} / {{ str_pad(count($categories), 2, '0', STR_PAD_LEFT) }}</p>
                 <h2 class="h2" data-split>{{ $c['name'] }}</h2>
-                <p class="fill-text fill-text--sm" data-fill>{{ $c['text'] }}</p>
+                <p class="cat__lead">{{ $c['text'] }}</p>
                 <ul class="ticks">
                     @foreach ($c['points'] as $p)<li>{{ $p }}</li>@endforeach
                 </ul>

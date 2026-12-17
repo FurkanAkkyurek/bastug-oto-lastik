@@ -1,5 +1,5 @@
 @extends('layouts.app', [
-    'title' => 'Karaman Lastik Değişimi, Balans, Rot ve Lastik Tamiri | Baştuğ Oto Lastik',
+    'title' => 'Lastik Değişimi, Balans, Rot, Tamir | Baştuğ Oto Lastik',
     'description' => "Karaman Tekmarsan Sanayi'de lastik değişimi, montaj, balans ayarı, rot ayarı, lastik tamiri ve lastik saklama. Baştuğ Oto Lastik: " . config('site.phone'),
 ])
 

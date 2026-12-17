@@ -1,5 +1,5 @@
 @extends('layouts.app', [
-    'title' => 'Lastik Markaları Karaman | Michelin, Bridgestone, Continental, Lassa, Petlas | Baştuğ',
+    'title' => 'Lastik Markaları Karaman | Baştuğ Oto Lastik',
     'description' => "Baştuğ Oto Lastik'te {$total} lastik markası: Michelin, Bridgestone, Continental, Pirelli, Goodyear, Hankook, Lassa, Petlas ve daha fazlası. Karaman Tekmarsan Sanayi.",
 ])
 

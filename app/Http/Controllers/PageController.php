@@ -72,10 +72,11 @@ class PageController extends Controller
             $urls[] = [route('brand', $b['slug']), '0.6'];
         }
 
+        $lastmod = date('Y-m-d', max(filemtime(config_path('site.php')), filemtime(resource_path('views/pages/home.blade.php'))));
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
             . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($urls as [$loc, $priority]) {
-            $xml .= "  <url><loc>" . e($loc) . "</loc><changefreq>monthly</changefreq><priority>{$priority}</priority></url>\n";
+            $xml .= "  <url><loc>" . e($loc) . "</loc><lastmod>{$lastmod}</lastmod><changefreq>monthly</changefreq><priority>{$priority}</priority></url>\n";
         }
         $xml .= '</urlset>';
 

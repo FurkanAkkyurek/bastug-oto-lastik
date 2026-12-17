@@ -1,6 +1,6 @@
 @extends('layouts.app', [
     'title' => 'Karaman Lastik | Baştuğ Oto Lastik — Yaz, Kış, 4 Mevsim Lastik',
-    'description' => "Karaman Tekmarsan Sanayi'de Baştuğ Oto Lastik: Michelin, Bridgestone, Continental, Pirelli, Lassa, Petlas ve daha fazlası. Lastik satışı, montaj, balans ve tamir.",
+    'description' => "Karaman Tekmarsan Sanayi'de Baştuğ Oto Lastik: 30 markada yaz, kış ve 4 mevsim lastik. Lastik satışı, montaj, balans ve tamir aynı gün.",
     'bodyClass' => 'is-home',
     'navLight' => true,
 ])
@@ -149,5 +149,5 @@
 
 @push('scripts')
 <script src="{{ asset('js/vendor/three.min.js') }}" defer></script>
-<script src="{{ asset('js/tire3d.js') }}?v=4.1.0" defer></script>
+<script src="{{ asset('js/tire3d.js') }}?v=5.0.0" defer></script>
 @endpush

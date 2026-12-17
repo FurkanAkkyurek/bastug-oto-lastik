@@ -28,7 +28,8 @@
 
     /* ---------- Sahne ---------- */
     const renderer = new T.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    const SMALL = window.innerWidth < 900;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SMALL ? 1.3 : 1.75));
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -71,7 +72,7 @@
     spot.position.set(.4, 7, 3.2);
     spot.target.position.set(0, -1, 0);
     spot.castShadow = true;
-    spot.shadow.mapSize.set(1024, 1024);
+    spot.shadow.mapSize.set(SMALL ? 512 : 1024, SMALL ? 512 : 1024);
     spot.shadow.bias = -.0005;
     scene.add(spot, spot.target);
     const rim = new T.DirectionalLight(0xbfd6ff, .9);
@@ -248,7 +249,7 @@
     spin.add(dot);
 
     /* ---------- Parıltılar (zemin üstünde süzülen tozlar) ---------- */
-    const P = 420;
+    const P = SMALL ? 180 : 420;
     const pPos = new Float32Array(P * 3);
     const pSeed = new Float32Array(P);
     for (let i = 0; i < P; i++) {

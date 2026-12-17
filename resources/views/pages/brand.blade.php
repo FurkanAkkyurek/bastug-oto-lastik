@@ -1,6 +1,6 @@
 @extends('layouts.app', [
     'title' => "Karaman {$brand['name']} Lastik | Baştuğ Oto Lastik",
-    'description' => "Karaman'da {$brand['name']} lastik: yaz, kış, 4 mevsim ve SUV seçenekleri. {$brand['text']} Fiyat ve stok için Baştuğ Oto Lastik.",
+    'description' => "Karaman'da {$brand['name']} lastik: yaz, kış, 4 mevsim ve SUV modelleri. Fiyat, stok ve montaj için Baştuğ Oto Lastik, Tekmarsan Sanayi.",
 ])
 
 @section('content')
@@ -9,7 +9,7 @@
     'heading' => $brand['name'],
     'titleClass' => 'phero__title--brand',
     'lead' => $brand['name'] . " lastik modelleri Karaman'da, Baştuğ Oto Lastik'te. Montaj ve balans dahil teklif alın.",
-    'image' => 'dort-mevsim-stok',
+    'image' => ['dort-mevsim-stok', 'kaliper-kirmizi', 'dis-desen', 'lastik-cesit', 'yaz-yol', 'garaj-lastik', 'usta-lastik'][crc32($brand['slug']) % 7],
     'crumb' => [[route('brands'), 'Markalar'], [null, $brand['name']]],
     'actions' => '<a class="btn btn--light btn--sm" href="' . e(route('contact') . '?marka=' . urlencode($brand['name'])) . '#teklif">' . e($brand['name']) . ' teklifi al</a><a class="btn btn--ghost-light btn--sm" href="tel:' . e(config('site.phone_e164')) . '">' . e(config('site.phone')) . '</a>',
 ])

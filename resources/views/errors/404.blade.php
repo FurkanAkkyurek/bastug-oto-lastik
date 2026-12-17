@@ -1,4 +1,4 @@
-@extends('layouts.app', ['title' => 'Sayfa bulunamadı | ' . config('site.name')])
+@extends('layouts.app', ['title' => 'Sayfa bulunamadı | ' . config('site.name'), 'navLight' => true])
 
 @section('content')
 <section class="err">

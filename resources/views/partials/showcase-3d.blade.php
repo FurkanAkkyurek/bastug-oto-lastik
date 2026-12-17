@@ -7,10 +7,10 @@
         <img class="r3d__fallback" src="{{ asset('img/lastik-teker.webp') }}" alt="" fetchpriority="high">
 
         <p class="r3d__brand" data-r3d-intro>Baştuğ</p>
-        <h1 class="r3d__hero">
-            <span class="sr-only">Karaman lastik — {{ config('site.name') }}</span>
-            <span class="r3d__giant" aria-hidden="true">@foreach (mb_str_split('LASTİK') as $i => $ch)<span style="--i: {{ $i }}">{{ $ch }}</span>@endforeach</span>
-        </h1>
+        <h1 class="sr-only">Karaman lastik — {{ config('site.name') }}: yaz, kış ve 4 mevsim lastik</h1>
+        <div class="r3d__hero" aria-hidden="true">
+            <span class="r3d__giant">@foreach (mb_str_split('LASTİK') as $i => $ch)<span style="--i: {{ $i }}">{{ $ch }}</span>@endforeach</span>
+        </div>
 
         <div class="r3d__stage r3d__stage--a" data-r3d-stage="0">
             <div class="r3d__info">
