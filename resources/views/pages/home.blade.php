@@ -12,19 +12,23 @@
 
 {{-- 2. Avelon girişi: koyu, tam ekran fotoğraf, sağ altta iki tonlu dev yazı --}}
 <section class="drive" data-drive>
-    <div class="drive__media">
-        @include('partials.photo', ['name' => 'kaliper-kirmizi', 'alt' => 'Kırmızı fren kaliperli siyah jant ve lastik', 'class' => 'drive__img', 'loading' => 'eager'])
-    </div>
-    <div class="drive__shade" aria-hidden="true"></div>
-    <div class="drive__inner wrap">
-        <div class="drive__note" data-reveal>
-            <span class="hero__rating">
-                <span class="stars">@for ($s = 0; $s < 5; $s++)@include('partials.icon', ['n' => 'star'])@endfor</span>
-                <span><strong>{{ config('site.google.rating') }}</strong> · {{ config('site.google.reviews') }} Google yorumu</span>
-            </span>
-            <p>Montaj · Balans · Rot · Tamir</p>
+    <div class="wrap">
+        <div class="drive__frame" data-reveal>
+            <div class="drive__media">
+                @include('partials.photo', ['name' => 'kaliper-kirmizi', 'alt' => 'Kırmızı fren kaliperli siyah jant ve lastik', 'class' => 'drive__img', 'loading' => 'eager'])
+            </div>
+            <div class="drive__shade" aria-hidden="true"></div>
+            <div class="drive__inner">
+                <div class="drive__note" data-reveal>
+                    <span class="hero__rating">
+                        <span class="stars">@for ($s = 0; $s < 5; $s++)@include('partials.icon', ['n' => 'star'])@endfor</span>
+                        <span><strong>{{ config('site.google.rating') }}</strong> · {{ config('site.google.reviews') }} Google yorumu</span>
+                    </span>
+                    <p>Montaj · Balans · Rot · Tamir</p>
+                </div>
+                <p class="drive__claim" data-split><span>Her mevsim</span><br>doğru lastik</p>
+            </div>
         </div>
-        <p class="drive__claim" data-split><span>Her mevsim</span><br>doğru lastik</p>
     </div>
 </section>
 
@@ -145,5 +149,5 @@
 
 @push('scripts')
 <script src="{{ asset('js/vendor/three.min.js') }}" defer></script>
-<script src="{{ asset('js/tire3d.js') }}?v=4.0.0" defer></script>
+<script src="{{ asset('js/tire3d.js') }}?v=4.1.0" defer></script>
 @endpush
