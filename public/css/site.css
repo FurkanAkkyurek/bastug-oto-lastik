@@ -560,9 +560,10 @@ a.ccard:hover { background: var(--ink); color: #fff; transform: translateY(-4px)
 .r3d__fallback { display: none; }
 .r3d__stage { position: absolute; z-index: 2; pointer-events: none; }
 .r3d__stage.is-on { pointer-events: auto; }
-.r3d__stage--a, .r3d__stage--b { left: var(--pad); top: 50%; transform: translateY(-38%); max-width: 440px; }
+.r3d__stage--a, .r3d__stage--b { left: var(--pad); top: 50%; transform: translateY(-38%); max-width: min(600px, 46vw); }
+.r3d__title span { white-space: nowrap; }
 .r3d__kicker { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #8d8d93; margin-bottom: 14px; }
-.r3d__title { font-family: var(--display); font-weight: 400; font-size: clamp(56px, 7vw, 120px); line-height: .92; text-transform: uppercase; display: flex; flex-direction: column; background: linear-gradient(180deg, #fff 30%, #8a8a90); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.r3d__title { font-family: var(--display); font-weight: 400; font-size: clamp(52px, 6.4vw, 112px); line-height: .92; text-transform: uppercase; display: flex; flex-direction: column; background: linear-gradient(180deg, #fff 30%, #8a8a90); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .r3d__title--center { text-align: center; font-size: clamp(38px, 4.6vw, 76px); }
 .r3d__sub { color: #b4b4ba; font-size: 15px; margin: 18px 0 26px; max-width: 36ch; }
 .r3d__stats { display: flex; gap: 28px; margin: 0; }
