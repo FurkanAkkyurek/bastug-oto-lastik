@@ -1,16 +1,27 @@
 {{-- Roadster 3D uyarlaması: kaydırdıkça üç poz değiştiren 3D lastik (public/js/tire3d.js) --}}
-<section class="r3d" data-r3d aria-label="Lastik 3D tanıtım">
+<section class="r3d" data-r3d aria-label="Baştuğ Oto Lastik">
     <div class="r3d__sticky">
         <div class="r3d__spot" aria-hidden="true"></div>
         <div class="r3d__outline" aria-hidden="true">BAŞTUĞ</div>
         <canvas class="r3d__canvas" data-r3d-canvas aria-hidden="true"></canvas>
-        <img class="r3d__fallback" src="{{ asset('img/lastik-teker.webp') }}" alt="" loading="lazy">
+        <img class="r3d__fallback" src="{{ asset('img/lastik-teker.webp') }}" alt="" fetchpriority="high">
+
+        <p class="r3d__brand" data-r3d-intro>Baştuğ</p>
+        <h1 class="r3d__hero">
+            <span class="sr-only">Karaman lastik — {{ config('site.name') }}</span>
+            <span class="r3d__giant" aria-hidden="true">@foreach (mb_str_split('LASTİK') as $i => $ch)<span style="--i: {{ $i }}">{{ $ch }}</span>@endforeach</span>
+        </h1>
 
         <div class="r3d__stage r3d__stage--a" data-r3d-stage="0">
-            <p class="r3d__kicker">Baştuğ Oto Lastik</p>
-            <h2 class="r3d__title"><span>Yolu</span><span>hissedin</span></h2>
-            <p class="r3d__sub">Her mevsim, her ebat, her marka.</p>
-            <a class="btn btn--light btn--sm" href="{{ route('tires') }}">Lastik seç</a>
+            <div class="r3d__info">
+                <p class="r3d__label">Baştuğ Oto Lastik · Karaman</p>
+                <p>Yaz, kış ve 4 mevsim lastikte {{ count(config('site.brands')) }} marka, her ebat. Montaj, balans ve tamir aynı gün, Tekmarsan Sanayi Sitesi'nde.</p>
+            </div>
+            <div class="r3d__btns">
+                <a class="btn btn--line btn--sm" href="{{ route('brands') }}">Markalar</a>
+                <a class="btn btn--line btn--sm" href="{{ route('tires') }}">Lastik seç</a>
+                <a class="btn btn--dark btn--sm" href="{{ route('contact') }}#teklif">Teklif al</a>
+            </div>
         </div>
 
         <div class="r3d__stage r3d__stage--b" data-r3d-stage="1">
@@ -51,7 +62,7 @@
         </div>
 
         <ol class="r3d__steps" aria-hidden="true">
-            <li data-r3d-dot="0"><span>01</span> Yol</li>
+            <li data-r3d-dot="0"><span>01</span> Lastik</li>
             <li data-r3d-dot="1"><span>02</span> Mevsim</li>
             <li data-r3d-dot="2"><span>03</span> Kontrol</li>
         </ol>

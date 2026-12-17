@@ -13,7 +13,7 @@
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const fallback = () => {
-        section.classList.add('r3d--static');
+        section.classList.add('r3d--static', 'is-title');
         stages.forEach(s => s.classList.add('is-on'));
     };
     let gl = null;
@@ -275,10 +275,13 @@
     // [x, y, rotY, rotX, ölçek]
     const isMobile = () => window.innerWidth < 900;
     const poses = () => isMobile()
-        ? [[0, .55, 0, 0, .78], [.05, .6, -.78, .14, .74], [0, .2, -Math.PI / 2, .2, .7]]
-        : [[.95, -.05, 0, 0, 1], [1.05, 0, -.8, .16, 1], [0, -.12, -Math.PI / 2, .22, .9]];
+        ? [[0, .52, 0, 0, .8], [.05, .6, -.78, .14, .74], [0, .2, -Math.PI / 2, .2, .7]]
+        : [[0, -.36, 0, 0, .9], [1.05, 0, -.8, .16, 1], [0, -.12, -Math.PI / 2, .22, .9]];
 
     let progress = 0, smoothP = 0, stage = -1, visible = false;
+    let introT = 0, introDone = false;
+    const INTRO = 2300;
+    let light = null;
     const setStage = s => {
         if (s === stage) return;
         stage = s;
@@ -316,23 +319,37 @@
         smoothP += (progress - smoothP) * Math.min(1, dt * 6);
         const p = smoothP;
 
-        setStage(p < .36 ? 0 : p < .7 ? 1 : 2);
+        if (introDone) setStage(p < .1 ? 0 : p < .28 ? -1 : p < .66 ? 1 : 2);
+
+        // açık zeminden karanlığa geçiş
+        const dark = smooth(.08, .3, p);
+        section.style.setProperty('--dark', dark.toFixed(3));
+        const isLight = dark < .5;
+        if (isLight !== light) { light = isLight; section.classList.toggle('r3d--light', isLight); }
+        section.style.setProperty('--gy', (p * window.innerHeight * .9).toFixed(1) + 'px');
+        floor.material.opacity = .18 + .82 * dark;
+        pool.material.opacity = .5 * dark;
+        spot.intensity = 2.2 + dark * 1.4;
 
         const ps = poses();
-        const k1 = smooth(.22, .44, p), k2 = smooth(.56, .8, p);
+        const k1 = smooth(.2, .44, p), k2 = smooth(.56, .8, p);
         const pose = ps[0].map((v, i) => lerp(lerp(v, ps[1][i], k1), ps[2][i], k2));
         const bob = Math.sin(now / 900) * .035;
-        wheel.position.set(pose[0], pose[1] + bob, 0);
-        wheel.rotation.set(pose[3], pose[2], 0);
-        wheel.scale.setScalar(pose[4]);
+        // açılış: lastik yandan görünür, dönerek yüzünü gösterir (Silent Velocity)
+        introT = Math.min(1, introT + (dt * 1000) / INTRO);
+        const ie = 1 - Math.pow(1 - Math.min(1, introT * 1.15), 4);
+        wheel.position.set(pose[0], pose[1] + bob * ie, 0);
+        wheel.rotation.set(pose[3], pose[2] + (1 - ie) * Math.PI * .47, 0);
+        wheel.scale.setScalar(pose[4] * (.86 + .14 * (1 - Math.pow(1 - introT, 3))));
 
         spinAngle += dt * .35;
-        spin.rotation.z = -(spinAngle + p * TAU * 1.5);
+        const introSpin = -5.2 * (1 - Math.pow(1 - introT, 4));
+        spin.rotation.z = -(spinAngle + p * TAU * 1.5) + introSpin;
 
         // dış hatlı yazı: kayar, son sahnede söner
         if (outline) {
             outline.style.setProperty('--ox', (-p * 18).toFixed(2) + 'vw');
-            outline.style.setProperty('--oo', (1 - k2 * .85).toFixed(3));
+            outline.style.setProperty('--oo', (dark * (1 - k2 * .85)).toFixed(3));
         }
 
         // parıltılar yukarı süzülür
@@ -342,12 +359,16 @@
             if (arr[i * 3 + 1] > .5) arr[i * 3 + 1] = -1.3;
         }
         pGeo.attributes.position.needsUpdate = true;
-        pMat.opacity = .45 + Math.sin(now / 700) * .15;
+        pMat.opacity = (.45 + Math.sin(now / 700) * .15) * dark;
 
         renderer.render(scene, camera);
     };
 
-    const start = () => { resize(); readScroll(); requestAnimationFrame(loop); };
+    const start = () => {
+        resize(); readScroll(); requestAnimationFrame(loop);
+        setTimeout(() => section.classList.add('is-title'), 950);
+        setTimeout(() => { introDone = true; document.body.classList.add('intro-done'); }, 1800);
+    };
     if (document.fonts && document.fonts.load) {
         // yanak yazısı Anton ile çizilsin diye fontu bekle, dokuyu yenile
         document.fonts.load('30px Anton').then(() => {

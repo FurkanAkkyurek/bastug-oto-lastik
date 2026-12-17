@@ -7,37 +7,7 @@
 
 @section('content')
 
-{{-- 1. GİRİŞ — Silent Velocity: açık zemin, dev siyah başlık, lastik yandan dönerek yüzünü gösterir --}}
-<section class="hero" data-hero>
-    <p class="hero__kicker" data-hero-fade>Baştuğ</p>
-
-    <h1 class="hero__title">
-        <span class="sr-only">Karaman lastik — {{ config('site.name') }}</span>
-        <span class="hero__giant" aria-hidden="true" data-hero-title>
-            @foreach (mb_str_split('LASTİK') as $i => $ch)<span style="--i: {{ $i }}">{{ $ch }}</span>@endforeach
-        </span>
-    </h1>
-
-    <div class="hero__stage" data-hero-wheel>
-        <div class="hero__floor" aria-hidden="true"></div>
-        <div class="hero__turn">
-            @include('partials.wheel', ['class' => 'wheel--hero', 'eager' => true])
-        </div>
-    </div>
-
-    <div class="hero__bottom">
-        <div class="hero__info" data-hero-fade>
-            <p class="hero__label">Baştuğ Oto Lastik · Karaman</p>
-            <p>Yaz, kış ve 4 mevsim lastikte {{ count($brands) }} marka, her ebat. Montaj, balans ve tamir aynı gün, Tekmarsan Sanayi Sitesi'nde.</p>
-        </div>
-        <div class="hero__btns" data-hero-fade>
-            <a class="btn btn--line btn--sm" href="{{ route('brands') }}">Markalar</a>
-            <a class="btn btn--line btn--sm" href="{{ route('tires') }}">Lastik seç</a>
-            <a class="btn btn--dark btn--sm" href="{{ route('contact') }}#teklif">Teklif al</a>
-        </div>
-    </div>
-</section>
-
+{{-- 1. GİRİŞ + 3D — Silent Velocity açılışı Roadster 3D sahnesine akar --}}
 @include('partials.showcase-3d')
 
 {{-- 2. Avelon girişi: koyu, tam ekran fotoğraf, sağ altta iki tonlu dev yazı --}}
@@ -175,5 +145,5 @@
 
 @push('scripts')
 <script src="{{ asset('js/vendor/three.min.js') }}" defer></script>
-<script src="{{ asset('js/tire3d.js') }}?v=3.0.0" defer></script>
+<script src="{{ asset('js/tire3d.js') }}?v=4.0.0" defer></script>
 @endpush
