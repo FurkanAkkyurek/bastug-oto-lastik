@@ -30,7 +30,7 @@
                     @foreach (config('site.hours') as $h)
                         <p class="footer__hours"><span>{{ $h['days'] }}</span> {{ $h['time'] }}</p>
                     @endforeach
-                    <a href="https://www.google.com/maps/dir/?api=1&destination={{ urlencode(config('site.maps_query')) }}" target="_blank" rel="noopener">Yol tarifi al ↗</a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination={{ config('site.geo.lat') }},{{ config('site.geo.lng') }}" target="_blank" rel="noopener">Yol tarifi al ↗</a>
                 </div>
             </div>
         </div>

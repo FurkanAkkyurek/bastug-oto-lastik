@@ -18,7 +18,8 @@
             'addressCountry' => $a['country'],
         ],
         'openingHours' => collect(config('site.hours'))->pluck('schema')->filter()->values()->all(),
-        'hasMap' => 'https://www.google.com/maps/search/?api=1&query=' . urlencode(config('site.maps_query')),
+        'hasMap' => config('site.google.url'),
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => config('site.geo.lat'), 'longitude' => config('site.geo.lng')],
         'brand' => collect(config('site.brands'))->map(fn ($b) => ['@type' => 'Brand', 'name' => $b['name']])->all(),
     ];
 @endphp

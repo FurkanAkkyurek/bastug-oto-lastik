@@ -149,5 +149,5 @@
 
 @push('scripts')
 <script src="{{ asset('js/vendor/three.min.js') }}" defer></script>
-<script src="{{ asset('js/tire3d.js') }}?v=5.0.0" defer></script>
+<script src="{{ asset('js/tire3d.js') }}?v=5.0.1" defer></script>
 @endpush

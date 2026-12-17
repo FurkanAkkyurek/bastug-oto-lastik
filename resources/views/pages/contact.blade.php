@@ -22,7 +22,7 @@
                 @include('partials.icon', ['n' => 'whatsapp'])<small>WhatsApp</small><strong>Mesaj gönderin</strong>
             </a>
         @endif
-        <a class="ccard" href="https://www.google.com/maps/dir/?api=1&destination={{ urlencode(config('site.maps_query')) }}" target="_blank" rel="noopener" data-reveal>
+        <a class="ccard" href="https://www.google.com/maps/dir/?api=1&destination={{ config('site.geo.lat') }},{{ config('site.geo.lng') }}" target="_blank" rel="noopener" data-reveal>
             @include('partials.icon', ['n' => 'pin'])<small>Adres</small><strong>Tekmarsan Sanayi Sitesi</strong>
         </a>
         <div class="ccard" data-reveal>

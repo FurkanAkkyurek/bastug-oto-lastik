@@ -25,7 +25,7 @@
 
     <link rel="preload" href="{{ asset('fonts/anton-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=5.0.0">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=5.0.1">
 
     @include('partials.schema')
 </head>
@@ -45,7 +45,7 @@
         <span>Hemen ara</span>
     </a>
 
-    <script src="{{ asset('js/site.js') }}?v=5.0.0" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=5.0.1" defer></script>
     @stack('scripts')
 </body>
 </html>

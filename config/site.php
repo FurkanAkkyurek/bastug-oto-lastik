@@ -35,16 +35,71 @@ return [
 
     'maps_query' => 'Baştuğ Oto Lastik, Tekmarsan Sanayi Sitesi, Hamidiye, 70100 Karaman Merkez/Karaman',
 
-    // DOĞRULANACAK: Google'da yalnızca "07:00'de açılır" görünüyor. Kapanış saatlerini işletmeyle teyit edin.
+    // Google İşletme Profili'nden (18 Ara 2026). day: 1=Pzt … 7=Paz (canlı "açık/kapalı" durumu için)
     'hours' => [
-        ['days' => 'Pazartesi – Cumartesi', 'time' => '07:00 – 19:00', 'schema' => 'Mo-Sa 07:00-19:00'],
-        ['days' => 'Pazar', 'time' => 'Kapalı', 'schema' => null],
+        ['days' => 'Pazartesi – Cumartesi', 'time' => '07:00 – 19:30', 'schema' => 'Mo-Sa 07:00-19:30', 'from' => '07:00', 'to' => '19:30', 'dayset' => [1, 2, 3, 4, 5, 6]],
+        ['days' => 'Pazar', 'time' => 'Kapalı', 'schema' => null, 'from' => null, 'to' => null, 'dayset' => [7]],
     ],
+
+    'geo' => ['lat' => 37.1847663, 'lng' => 33.2715408],
 
     'google' => [
         'rating' => '4,7',
         'reviews' => 154,
+        'url' => 'https://maps.google.com/?cid=13136654809921225823',
     ],
+
+    // Google'daki gerçek yorumlardan seçki (18 Ara 2026). İsimler kısaltıldı.
+    'reviews' => [
+        ['name' => 'Alpay A.', 'when' => '5 ay önce', 'text' => 'Güleryüzlü ve yardımsever personel. Fiyatlar da uygun.'],
+        ['name' => 'Adnan G.', 'when' => '6 yıl önce', 'text' => 'Arabamın kışlık lastiklerini taktırmak için gittiğim firmadır. Gerçekten işini profesyonelce, düzgünce yapan insanlar çalışıyor. Fiyat makul.'],
+        ['name' => 'Kadir T.', 'when' => '2 yıl önce', 'text' => 'Müşteri odaklı, güvenilir ve güler yüzlü bir işletmedir. Tavsiye ederim.'],
+        ['name' => 'Erdi G.', 'when' => '2 yıl önce', 'text' => 'İyi iş yaptıkları için yoğun oluyorlar ama iyi iş önemli ayrıntı.'],
+        ['name' => 'Talip A.', 'when' => '4 yıl önce', 'text' => 'Kaliteli hizmet ve güler yüz birlikte arayanlar gelsin.'],
+        ['name' => 'Ekrem Ç.', 'when' => '5 yıl önce', 'text' => 'Güler yüzlü hizmeti ile çalışanlarına ve Süleyman ustama çok teşekkür ederim. Hayırlı işler.'],
+        ['name' => 'Şahin E.', 'when' => '11 ay önce', 'text' => 'Yıllardır müşterisiyiz, teşekkürler Hasan ustam.'],
+        ['name' => 'M. T.', 'when' => '6 yıl önce', 'text' => 'Esnaflık, edep, adap bitmiş diyenler bir uğrasın. İşini takip eden, tatlı dil, güler yüz görmek isteyen gitsin.'],
+        ['name' => 'Halil K.', 'when' => '7 yıl önce', 'text' => 'İşinin ehli, güler yüzlü hizmet.'],
+    ],
+
+    // Ana sayfadaki kampanya bandı. 'active' => false ile gizlenir.
+    'campaign' => [
+        'active' => true,
+        'kicker' => 'Kış lastiği dönemi',
+        'title' => 'Sıra beklemeden değişim',
+        'text' => 'Ticari araçlarda kış lastiği dönemi 1 Aralık – 1 Nisan. Gelmeden önce arayın, lastiğiniz ve saatiniz hazır olsun.',
+        'marquee' => ['Kış lastiği dönemi', '1 Aralık – 1 Nisan', 'Montaj + balans aynı gün', 'Önceden arayın, sıra beklemeyin'],
+        'until' => '04-01', // geri sayım: her yıl bu tarihe (AA-GG)
+    ],
+
+    'why' => [
+        ['n' => '30', 'u' => 'marka', 't' => 'Premiumdan yerliye', 'd' => 'Michelin, Continental, Pirelli, Lassa, Petlas ve daha fazlası. Stokta yoksa sipariş ederiz.'],
+        ['n' => '1', 'u' => 'ziyaret', 't' => 'Aynı gün montaj', 'd' => 'Satış, sökme-takma, balans ve basınç kontrolü aynı ziyarette.'],
+        ['n' => '4,7', 'u' => 'Google', 't' => '154 yorum', 'd' => 'Müşterilerimizin en çok söylediği iki şey: güler yüz ve dürüstlük.'],
+        ['n' => '6', 'u' => 'gün', 't' => 'Pazartesi – Cumartesi', 'd' => '07:00 – 19:30 arası açığız. Tekmarsan Sanayi Sitesi, Karaman.'],
+    ],
+
+    'process' => [
+        ['t' => 'Ebadı söyleyin', 'd' => 'Telefonla, formla ya da gelip lastiği gösterin. Yanaktaki ölçü yeterli.', 'img' => 'dis-desen'],
+        ['t' => 'Seçenekleri görün', 'd' => 'Bütçenize ve kullanımınıza uygun markaları fiyatlarıyla yan yana koyarız.', 'img' => 'lastik-cesit'],
+        ['t' => 'Montaj & balans', 'd' => 'Jantı çizmeden sökme-takma, sibop kontrolü ve bilgisayarlı balans.', 'img' => 'usta-lastik'],
+        ['t' => 'Güvenle yola çıkın', 'd' => 'Basıncı ayarlarız; eski lastiğinizi teslim eder ya da saklarız.', 'img' => 'yaz-yol'],
+    ],
+
+    // Lastik bulucu: yaygın araçların fabrika ebatları (yaklaşık; kapı etiketiyle doğrulanmalı)
+    'cars' => [
+        'Fiat' => ['Egea' => ['195/55 R16', '205/55 R16'], 'Doblo' => ['195/60 R16C'], 'Fiorino' => ['175/70 R14C']],
+        'Renault' => ['Clio' => ['185/65 R15', '205/45 R17'], 'Megane' => ['205/55 R16', '225/45 R17'], 'Taliant' => ['185/65 R15']],
+        'Dacia' => ['Duster' => ['215/65 R16', '215/60 R17'], 'Sandero' => ['185/65 R15']],
+        'Toyota' => ['Corolla' => ['205/55 R16', '225/45 R17'], 'C-HR' => ['215/60 R17', '225/50 R18']],
+        'Volkswagen' => ['Passat' => ['215/55 R17', '235/45 R18'], 'Golf' => ['205/55 R16', '225/45 R17'], 'Caddy' => ['205/55 R16']],
+        'Ford' => ['Focus' => ['205/55 R16', '215/50 R17'], 'Transit Custom' => ['215/65 R16C'], 'Courier' => ['195/60 R15']],
+        'Hyundai' => ['i20' => ['185/65 R15', '195/55 R16'], 'Tucson' => ['225/60 R17', '235/55 R18']],
+        'Honda' => ['Civic' => ['215/55 R16', '235/40 R18']],
+        'Peugeot' => ['2008' => ['205/60 R16', '215/55 R18'], '3008' => ['225/55 R18']],
+        'Opel' => ['Astra' => ['205/55 R16', '225/45 R17'], 'Corsa' => ['195/55 R16']],
+    ],
+
 
     'instagram' => env('SITE_INSTAGRAM', ''),
 
