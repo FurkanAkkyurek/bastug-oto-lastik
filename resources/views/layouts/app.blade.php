@@ -26,7 +26,7 @@
 
     <link rel="preload" href="{{ asset('fonts/anton-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=6.0.0">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=6.1.0">
 
     @include('partials.schema')
 </head>
@@ -50,7 +50,7 @@
     </nav>
     <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em data-cursor-label></em></span></div>
 
-    <script src="{{ asset('js/site.js') }}?v=6.0.0" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=6.1.0" defer></script>
     @stack('scripts')
 </body>
 </html>
