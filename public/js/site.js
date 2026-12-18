@@ -732,3 +732,74 @@
         });
     });
 })();
+
+/* ===== v7 — revize etkileşimleri ===== */
+(() => {
+    'use strict';
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Lastik bulucu: mevsim değişince gerçek ürün görseli
+    const finder = $('[data-finder]');
+    if (finder) {
+        const img = $('[data-finder-img]', finder);
+        const model = $('[data-finder-model]', finder);
+        $$('[data-f-season]', finder).forEach(b => b.addEventListener('click', () => {
+            if (b.dataset.img && img) img.src = b.dataset.img;
+            if (model && b.dataset.model) model.textContent = b.dataset.model;
+        }));
+    }
+
+    // Süreç son kartı: ebadı yaz → WhatsApp / form
+    const quick = $('[data-quick]');
+    if (quick) {
+        const inp = $('[data-quick-size]', quick);
+        const wa = $('[data-quick-wa]', quick);
+        const form = $('[data-quick-form]', quick);
+        const waBase = wa.href.split('?')[0];
+        const sync = () => {
+            const v = inp.value.trim().toUpperCase();
+            const txt = v ? `Merhaba, ${v} ebadında lastik fiyatı ve stok bilgisi alabilir miyim?` : 'Merhaba, lastik fiyatı sormak istiyorum.';
+            wa.href = `${waBase}?text=${encodeURIComponent(txt)}`;
+            form.href = `${form.dataset.base}${v ? '?ebat=' + encodeURIComponent(v) : ''}#teklif`;
+            $$('[data-quick-chip]', quick).forEach(c => c.classList.toggle('is-on', c.textContent === v));
+        };
+        inp.addEventListener('input', sync);
+        $$('[data-quick-chip]', quick).forEach(c => c.addEventListener('click', () => { inp.value = c.textContent; sync(); }));
+        ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach(ev => quick.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+        sync();
+    }
+
+    // Neden kartları: imleci izleyen ışık
+    $$('[data-spot]').forEach(card => card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+
+    // Fotoğraf perde açılışı
+    // (kırpılmış öğe görünmez sayıldığı için kapsayıcısı izlenir)
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        $$('[data-clip]', e.target).forEach(el => el.classList.add('is-in'));
+        cio.unobserve(e.target);
+    }), { threshold: .15 });
+    [...new Set($$('[data-clip]').map(el => el.parentElement))].forEach(el => cio.observe(el));
+
+    // Hakkımızda: dev yıl yazısı kayar
+    const about = $('[data-about]');
+    const year = $('[data-about-year]');
+    const qfab = $('[data-fab]');
+    const onScroll = () => {
+        if (about && year && !RM) {
+            const r = about.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) year.style.setProperty('--yx', ((r.top / innerHeight) * -18).toFixed(2) + 'vw');
+        }
+        if (qfab) qfab.classList.toggle('is-scrolled', scrollY > innerHeight * .8);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const top = $('.qfab [data-totop]');
+    if (top) top.addEventListener('click', e => e.preventDefault());
+})();
