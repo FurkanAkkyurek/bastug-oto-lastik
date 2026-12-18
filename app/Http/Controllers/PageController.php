@@ -51,7 +51,7 @@ class PageController extends Controller
 
     public function tires()
     {
-        return view('pages.tires', ['categories' => config('site.categories')]);
+        return view('pages.tires', ['categories' => config('site.categories'), 'featured' => $this->featured()]);
     }
 
     public function brands()
@@ -63,6 +63,7 @@ class PageController extends Controller
                 ->map(fn ($label, $key) => ['label' => $label, 'brands' => $brands->where('tier', $key)->values()])
                 ->filter(fn ($g) => $g['brands']->isNotEmpty()),
             'total' => $brands->count(),
+            'featured' => $this->featured(),
         ]);
     }
 
@@ -83,7 +84,7 @@ class PageController extends Controller
 
     public function services()
     {
-        return view('pages.services', ['services' => config('site.services')]);
+        return view('pages.services', ['services' => config('site.services'), 'categories' => config('site.categories')]);
     }
 
     public function contact()
