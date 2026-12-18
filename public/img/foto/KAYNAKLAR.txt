@@ -21,3 +21,12 @@ Aşağıdaki dosyalar işletmenin Google Haritalar profilindeki kendi dükkân/a
   usta-lastik, garaj-lastik (balans makinesi), dis-desen (jant rafı), lastik-cesit (lastik rafı)
 Yeni eklenenler: atolye (rot/lift alanı), atolye2 (akü hizmeti görseli), kompresor (yedek)
 Eski Unsplash sürümleri: _gecici/yedek-v6/foto/
+
+--- 18 Aralık 2026 (v7) ---
+Sezon görselleri (Unsplash lisansı):
+  kis-kar           https://images.unsplash.com/photo-1597220542065-dbd32fb169f9
+  dort-mevsim-stok  https://images.unsplash.com/photo-1665514785777-8f650f32086e
+  suv-arazi         https://images.unsplash.com/photo-1766988459317-a56fdbe18d42
+  ticari-van        https://images.unsplash.com/photo-1775053635285-0a1219b6493b
+Ürün fotoğrafları (public/img/lastik/): üreticilerin ürün görselleri; bayilerden/inceleme sitelerinden alındı.
+  Mümkünse yayından önce markaların bayi portallarındaki resmi görsellerle değiştirin (aynı dosya adlarıyla).
