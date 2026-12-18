@@ -1464,3 +1464,7 @@ a.service:hover .service__more { opacity: 1; }
 .cat__visual img.cat__tire { width: clamp(120px, 13vw, 180px); height: auto; object-fit: contain; transform: none; will-change: auto; }
 .pstep--end > *:not(.pstep__wheel) { position: relative; z-index: 1; }
 .pstep__wheel { right: -80px; top: -80px; width: 190px; opacity: .55; }
+
+/* v7.1 — lastik görselleri artık şeffaf (arka plansız) */
+.finder__tire img, .prod__photo, .pcard__tire, .bcard__tire, .bfacts__tire { mix-blend-mode: normal; filter: drop-shadow(0 26px 30px rgba(0,0,0,.28)); }
+.cat__tire, .bstar__tire { background: none; padding: 0; border-radius: 0; box-shadow: none; animation: none; filter: drop-shadow(0 26px 30px rgba(0,0,0,.35)); }
