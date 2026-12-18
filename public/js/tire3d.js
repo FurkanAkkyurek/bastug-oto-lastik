@@ -281,7 +281,7 @@
 
     let progress = 0, smoothP = 0, stage = -1, visible = false;
     let introT = 0, introDone = false;
-    const INTRO = 2300;
+    const INTRO = 1600;
     let light = null;
     const setStage = s => {
         if (s === stage) return;
@@ -367,8 +367,8 @@
 
     const start = () => {
         resize(); readScroll(); requestAnimationFrame(loop);
-        setTimeout(() => section.classList.add('is-title'), 950);
-        setTimeout(() => { introDone = true; document.body.classList.add('intro-done'); }, 1800);
+        setTimeout(() => section.classList.add('is-title'), 400);
+        setTimeout(() => { introDone = true; document.body.classList.add('intro-done'); }, 800);
     };
     if (document.fonts && document.fonts.load) {
         // yanak yazısı Anton ile çizilsin diye fontu bekle, dokuyu yenile
