@@ -35,7 +35,8 @@ Gereken: PHP 8.3+, Composer. Veritabanı gerekmez (oturum ve önbellek dosyada).
 
 ```
 SITE_EMAIL=info@karamanlastik.com   # teklif formları buraya gelir
-SITE_WHATSAPP=905xxxxxxxxx          # doluysa form WhatsApp mesajı olarak açılır
+SITE_WHATSAPP=905xxxxxxxxx          # doluysa sitede WhatsApp düğmeleri görünür
+SITE_GSC=                           # Google Search Console doğrulama kodu (meta etiketinin content değeri)
 SITE_INSTAGRAM=
 MAIL_MAILER=smtp                    # e-posta için hosting SMTP bilgileri
 MAIL_HOST=mail.karamanlastik.com
@@ -46,6 +47,12 @@ MAIL_SCHEME=smtps
 ```
 
 `SITE_EMAIL` boşsa talepler `storage/logs/laravel.log` dosyasına yazılır.
+
+## Google'a kayıt (Search Console)
+
+1. https://search.google.com/search-console adresinde `karamanlastik.com` için **URL ön eki** mülkü ekleyin.
+2. Doğrulama yöntemi olarak **HTML etiketi**ni seçin; `content="…"` içindeki kodu `.env` dosyasında `SITE_GSC=` satırına yazın.
+3. Doğrulandıktan sonra **Site haritaları** bölümüne `sitemap.xml` girin.
 
 ## İçerik değiştirme
 
@@ -61,6 +68,14 @@ Değişiklikten sonra: `php artisan config:cache`
 - `resources/views/` — Blade şablonları (`layouts`, `partials`, `pages`, `errors`)
 - `public/css/site.css`, `public/js/site.js` — derleme gerektirmeyen stil ve animasyonlar (Vite/npm gerekmez)
 - `public/fonts/` — Anton ve Inter (yerel, OFL lisanslı; Google Fonts'a bağlantı yok)
+
+## Yeni bölümler (v6)
+
+- Ürün kartları: `config/site.php` → `models` (marka başına desenler). Görseller `public/img/urun-*.webp` (desen tipini temsil eden çizimler).
+- Google yorumları: `reviews` (Google profilinden alınmış gerçek yorumlar; yenileri elle eklenir).
+- Kampanya bandı: `campaign` (`active => false` ile kapatılır).
+- Lastik bulucu araç listesi: `cars` (yaklaşık fabrika ebatları).
+- KVKK metni: `resources/views/pages/privacy.blade.php` (yayından önce işletmeyle gözden geçirin).
 
 ## Animasyonlar
 

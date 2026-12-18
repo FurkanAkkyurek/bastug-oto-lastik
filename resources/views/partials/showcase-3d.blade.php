@@ -7,20 +7,24 @@
         <img class="r3d__fallback" src="{{ asset('img/lastik-teker.webp') }}" alt="" fetchpriority="high">
 
         <p class="r3d__brand" data-r3d-intro>Baştuğ</p>
-        <h1 class="sr-only">Karaman lastik — {{ config('site.name') }}: yaz, kış ve 4 mevsim lastik</h1>
         <div class="r3d__hero" aria-hidden="true">
             <span class="r3d__giant">@foreach (mb_str_split('LASTİK') as $i => $ch)<span style="--i: {{ $i }}">{{ $ch }}</span>@endforeach</span>
         </div>
 
         <div class="r3d__stage r3d__stage--a" data-r3d-stage="0">
             <div class="r3d__info">
-                <p class="r3d__label">Baştuğ Oto Lastik · Karaman</p>
-                <p>Yaz, kış ve 4 mevsim lastikte {{ count(config('site.brands')) }} marka, her ebat. Montaj, balans ve tamir aynı gün, Tekmarsan Sanayi Sitesi'nde.</p>
+                <p class="r3d__label"><span class="status status--inline" data-status='@json(collect(config('site.hours'))->map(fn ($h) => ['d' => $h['dayset'], 'f' => $h['from'], 't' => $h['to']])->values())'><i></i><span data-status-text>Pzt–Cmt 07:00–19:30</span></span> Tekmarsan Sanayi · Karaman</p>
+                <h1 class="r3d__h1">Karaman'da doğru lastik, <em>aynı gün</em> takılır.</h1>
+                <p>Stoktaki ebatlarda satış, montaj ve balans tek ziyarette. {{ count(config('site.brands')) }} marka, fiyatı işe başlamadan söyleriz.</p>
             </div>
             <div class="r3d__btns">
-                <a class="btn btn--line btn--sm" href="{{ route('brands') }}">Markalar</a>
-                <a class="btn btn--line btn--sm" href="{{ route('tires') }}">Lastik seç</a>
-                <a class="btn btn--dark btn--sm" href="{{ route('contact') }}#teklif">Teklif al</a>
+                <a class="btn btn--red btn--xl" href="{{ route('contact') }}#teklif" data-magnetic>Fiyat teklifi al @include('partials.icon', ['n' => 'arrow'])</a>
+                <a class="btn btn--dark btn--xl" href="https://www.google.com/maps/dir/?api=1&destination={{ config('site.geo.lat') }},{{ config('site.geo.lng') }}" target="_blank" rel="noopener" data-magnetic>@include('partials.icon', ['n' => 'pin']) Yol tarifi</a>
+                @if (config('site.whatsapp'))
+                    <a class="btn btn--line btn--xl" href="https://wa.me/{{ config('site.whatsapp') }}?text={{ rawurlencode('Merhaba, lastik fiyatı sormak istiyorum.') }}" target="_blank" rel="noopener" data-magnetic>@include('partials.icon', ['n' => 'whatsapp']) WhatsApp</a>
+                @else
+                    <a class="btn btn--line btn--xl" href="tel:{{ config('site.phone_e164') }}" data-magnetic>@include('partials.icon', ['n' => 'phone']) Ara</a>
+                @endif
             </div>
         </div>
 

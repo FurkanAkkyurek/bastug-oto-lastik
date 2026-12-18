@@ -29,7 +29,7 @@
     /* ---------- Sahne ---------- */
     const renderer = new T.WebGLRenderer({ canvas, context: gl, antialias: true, alpha: true });
     const SMALL = window.innerWidth < 900;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SMALL ? 1.3 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SMALL ? 1.5 : 2));
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -139,7 +139,7 @@
 
         // Yanak yazıları (iki yanak)
         const label = 'BAŞTUĞ OTO LASTİK  ·  KARAMAN  ·  205/55 R16 91V  ·  ';
-        const fontPx = 30;
+        const fontPx = 40;
         const draw = (k, y, flip, color) => {
             k.save();
             k.font = `${fontPx}px Anton, Impact, sans-serif`;

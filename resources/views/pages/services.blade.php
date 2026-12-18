@@ -8,18 +8,35 @@
     'eyebrow' => 'Hizmetler',
     'heading' => 'Lastiğiniz emin ellerde',
     'lead' => 'Satıştan montaja, balanstan tamire. Aracınız sanayiden çıkmadan her şey tamam.',
-    'image' => 'garaj-lastik',
+    'image' => 'dukkan-raf-ic',
     'crumb' => [[null, 'Hizmetler']],
 ])
 
-<section class="svc-list">
+<nav class="jump" data-jump aria-label="Hizmetler">
+    <div class="wrap jump__inner">@foreach ($services as $s)<a href="#{{ $s['slug'] }}">{{ $s['name'] }}</a>@endforeach</div>
+</nav>
+
+<section class="svc-rows">
     <div class="wrap">
         @foreach ($services as $i => $s)
-            <article class="svc" data-reveal>
-                <span class="svc__no">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                <span class="svc__icon">@include('partials.icon', ['n' => $s['icon']])</span>
-                <h2>{{ $s['name'] }}</h2>
-                <p>{{ $s['text'] }}</p>
+            <article class="svcrow {{ $i % 2 ? 'svcrow--rev' : '' }}" id="{{ $s['slug'] }}">
+                <figure class="svcrow__media" data-reveal data-parallax>
+                    @include('partials.photo', ['name' => $s['img'], 'alt' => $s['name'], 'sizes' => '(max-width: 900px) 100vw, 50vw'])
+                    <span class="svcrow__no">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                </figure>
+                <div class="svcrow__body">
+                    <span class="svc__icon">@include('partials.icon', ['n' => $s['icon']])</span>
+                    <h2 class="svcrow__title" data-split>{{ $s['name'] }}</h2>
+                    <p>{{ $s['text'] }}</p>
+                    <ol class="svcrow__steps">
+                        @foreach ($s['steps'] as $k => $st)<li data-reveal style="--d: {{ $k }}"><span>{{ $k + 1 }}</span>{{ $st }}</li>@endforeach
+                    </ol>
+                    <p class="svcrow__time">@include('partials.icon', ['n' => 'clock']) {{ $s['time'] }}</p>
+                    <div class="svcrow__btns">
+                        <a class="btn btn--dark btn--sm" href="{{ route('contact') }}?{{ http_build_query(['not' => $s['name']]) }}#teklif" data-magnetic>Randevu / fiyat sor</a>
+                        <a class="btn btn--line btn--sm" href="tel:{{ config('site.phone_e164') }}">@include('partials.icon', ['n' => 'phone']) Ara</a>
+                    </div>
+                </div>
             </article>
         @endforeach
     </div>
@@ -27,7 +44,7 @@
 
 <section class="steps dark">
     <div class="wrap">
-        <div class="section-head"><p class="eyebrow eyebrow--light">Süreç</p><h2 class="h2" data-split>Dört adımda yola hazır</h2></div>
+        <div class="section-head"><p class="eyebrow eyebrow--light">Süreç</p><h2 class="h2" data-split>Lastik değişiminde sıra</h2></div>
         <ol class="steps__grid">
             <li data-reveal><span>01</span><h3>Ebadı söyleyin</h3><p>Telefonla, formla ya da gelip lastiği gösterin.</p></li>
             <li data-reveal><span>02</span><h3>Seçenekleri görün</h3><p>Bütçenize ve kullanımınıza uygun markaları fiyatıyla sunarız.</p></li>

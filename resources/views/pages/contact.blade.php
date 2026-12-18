@@ -8,7 +8,7 @@
     'eyebrow' => 'İletişim',
     'heading' => 'Arayın, yazın, uğrayın',
     'lead' => config('site.address.line') . ', ' . config('site.address.city') . ' · ' . config('site.phone'),
-    'image' => 'dukkan-raf',
+    'image' => 'dukkan-on',
     'crumb' => [[null, 'İletişim']],
 ])
 

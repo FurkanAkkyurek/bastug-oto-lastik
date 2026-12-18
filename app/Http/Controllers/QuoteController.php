@@ -27,13 +27,23 @@ class QuoteController extends Controller
             'rim' => ['nullable', 'string', 'max:5'],
             'season' => ['nullable', 'string', 'max:40'],
             'brand' => ['nullable', 'string', 'max:40'],
+            'model' => ['nullable', 'string', 'max:60'],
+            'unknown' => ['nullable', 'boolean'],
+            'car' => ['nullable', 'required_if:unknown,1', 'string', 'max:80'],
+            'kvkk' => ['accepted'],
             'qty' => ['nullable', 'integer', 'min:1', 'max:8'],
             'note' => ['nullable', 'string', 'max:600'],
         ], [], [
             'name' => 'ad soyad',
             'phone' => 'telefon',
             'note' => 'not',
+            'car' => 'araç bilgisi',
+            'kvkk' => 'aydınlatma metni onayı',
         ]);
+
+        if (! empty($data['unknown'])) {
+            $data['width'] = $data['ratio'] = $data['rim'] = null;
+        }
 
         $size = trim(($data['width'] ?? '') . '/' . ($data['ratio'] ?? '') . ' R' . ($data['rim'] ?? ''), '/ R');
 
@@ -44,7 +54,9 @@ class QuoteController extends Controller
             'Telefon: ' . $data['phone'],
             $size ? 'Ebat: ' . ($data['width'] ?? '?') . '/' . ($data['ratio'] ?? '?') . ' R' . ($data['rim'] ?? '?') : null,
             !empty($data['season']) ? 'Tür: ' . $data['season'] : null,
+            !empty($data['unknown']) ? 'Ebat: bilmiyor — Araç: ' . ($data['car'] ?? '?') : null,
             !empty($data['brand']) ? 'Marka tercihi: ' . $data['brand'] : null,
+            !empty($data['model']) ? 'Model: ' . $data['model'] : null,
             !empty($data['qty']) ? 'Adet: ' . $data['qty'] : null,
             !empty($data['note']) ? "Not: " . $data['note'] : null,
         ], fn ($l) => $l !== null));

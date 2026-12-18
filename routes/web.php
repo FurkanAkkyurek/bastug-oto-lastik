@@ -15,4 +15,5 @@ Route::post('/teklif', [QuoteController::class, 'store'])
     ->middleware('throttle:6,1')
     ->name('quote');
 
+Route::get('/kvkk', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');

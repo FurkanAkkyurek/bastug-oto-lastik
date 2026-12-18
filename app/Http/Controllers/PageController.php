@@ -12,7 +12,41 @@ class PageController extends Controller
             'categories' => config('site.categories'),
             'services' => config('site.services'),
             'brands' => config('site.brands'),
+            'featured' => $this->featured(),
         ]);
+    }
+
+    /** Marka + model listesi (ürün kartları için). */
+    public static function models(?string $slug = null): array
+    {
+        $out = [];
+        foreach (config('site.brands') as $b) {
+            if ($slug && $b['slug'] !== $slug) {
+                continue;
+            }
+            foreach (config('site.models.' . $b['slug'], []) as [$model, $season]) {
+                $out[] = ['brand' => $b['name'], 'slug' => $b['slug'], 'tier' => $b['tier'], 'model' => $model, 'season' => $season];
+            }
+        }
+
+        return $out;
+    }
+
+    private function featured(): array
+    {
+        $pick = [
+            ['michelin', 'Primacy 4+'], ['continental', 'PremiumContact 7'], ['bridgestone', 'Blizzak LM005'],
+            ['goodyear', 'Vector 4Seasons Gen-3'], ['pirelli', 'Cinturato P7'], ['hankook', 'Kinergy 4S 2'],
+            ['lassa', 'Snoways 4'], ['petlas', 'Velox Sport PT741'], ['starmaxx', 'Novaro ST532'], ['bfgoodrich', 'All-Terrain T/A KO2'],
+        ];
+        $all = collect(self::models());
+
+        return collect($pick)->map(fn ($p) => $all->first(fn ($m) => $m['slug'] === $p[0] && $m['model'] === $p[1]))->filter()->values()->all();
+    }
+
+    public function privacy()
+    {
+        return view('pages.privacy');
     }
 
     public function tires()
@@ -41,6 +75,7 @@ class PageController extends Controller
         return view('pages.brand', [
             'brand' => $brand,
             'tier' => config('site.tiers.' . $brand['tier']),
+            'models' => self::models($slug),
             'others' => $brands->where('slug', '!=', $slug)->where('tier', $brand['tier'])->take(4)->values(),
             'categories' => config('site.categories'),
         ]);
@@ -67,6 +102,7 @@ class PageController extends Controller
             [route('brands'), '0.9'],
             [route('services'), '0.8'],
             [route('contact'), '0.8'],
+            [route('privacy'), '0.2'],
         ];
         foreach (config('site.brands') as $b) {
             $urls[] = [route('brand', $b['slug']), '0.6'];

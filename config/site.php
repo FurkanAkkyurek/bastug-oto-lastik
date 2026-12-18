@@ -20,6 +20,7 @@ return [
     'phone_e164' => '+903382130975',
 
     // WhatsApp numarası (ör. '905xxxxxxxxx'). Boşken teklif formu e-posta ile gönderilir.
+    'gsc' => env('SITE_GSC'), // Google Search Console doğrulama kodu (yalnızca içerik kısmı)
     'whatsapp' => env('SITE_WHATSAPP', ''),
 
     // Teklif formlarının gideceği adres. Boşsa talepler storage/logs/laravel.log'a yazılır.
@@ -87,6 +88,64 @@ return [
     ],
 
     // Lastik bulucu: yaygın araçların fabrika ebatları (yaklaşık; kapı etiketiyle doğrulanmalı)
+    // Öne çıkan desenler (üreticilerin güncel serileri). Stok ve ebat durumu değişir.
+    // season: yaz | kis | 4m | suv
+    'about' => [
+        'title' => 'Tekmarsan Sanayi\'de mahallenin lastikçisi',
+        'text' => 'Baştuğ Oto Lastik, Karaman Tekmarsan Sanayi Sitesi\'nde lastik satışı, montaj, balans ve tamir yapan bir esnaf dükkânıdır. Google\'daki 154 yorumda müşterilerimizin en çok söylediği şey aynı: güler yüz, dürüstlük ve işini takip eden ustalar.',
+        'promises' => [
+            ['t' => 'Stoktaki ebatlarda aynı gün', 'd' => 'Lastik stoktaysa satış, montaj ve balans aynı ziyarette biter.'],
+            ['t' => 'Stokta yoksa net süre', 'd' => 'Ebadınız rafta yoksa tedarik süresini ve fiyatı baştan söyleriz.'],
+            ['t' => 'Fiyat önce, iş sonra', 'd' => 'Lastik, montaj ve balans ücretini işe başlamadan söyleriz.'],
+        ],
+    ],
+
+    'access' => [
+        'Tekmarsan Sanayi Sitesi\'nin içindeyiz; Karaman Star Beton tesisinin hemen kuzeydoğusunda.',
+        'Google Haritalar\'da "Baştuğ Oto Lastik" yazmanız yeterli. Plus Code: 57MC+WJ Karaman.',
+        'Aracınızı dükkânın önüne park edebilirsiniz.',
+    ],
+
+    'models' => [
+        'michelin' => [['Primacy 4+', 'yaz'], ['Pilot Sport 5', 'yaz'], ['Alpin 6', 'kis'], ['CrossClimate 2', '4m']],
+        'continental' => [['PremiumContact 7', 'yaz'], ['EcoContact 6', 'yaz'], ['WinterContact TS 870', 'kis'], ['AllSeasonContact 2', '4m']],
+        'pirelli' => [['Cinturato P7', 'yaz'], ['P Zero', 'yaz'], ['Winter Sottozero 3', 'kis'], ['Cinturato All Season SF 2', '4m']],
+        'bridgestone' => [['Turanza 6', 'yaz'], ['Potenza Sport', 'yaz'], ['Blizzak LM005', 'kis'], ['Weather Control A005 Evo', '4m']],
+        'goodyear' => [['EfficientGrip Performance 2', 'yaz'], ['Eagle F1 Asymmetric 6', 'yaz'], ['UltraGrip Performance 3', 'kis'], ['Vector 4Seasons Gen-3', '4m']],
+        'dunlop' => [['Sport Maxx RT2', 'yaz'], ['Winter Sport 5', 'kis'], ['Sport All Season', '4m']],
+        'hankook' => [['Ventus Prime 4', 'yaz'], ['Ventus S1 evo3', 'yaz'], ['Winter i*cept RS3', 'kis'], ['Kinergy 4S 2', '4m']],
+        'lassa' => [['Driveways', 'yaz'], ['Revola', 'yaz'], ['Snoways 4', 'kis'], ['Multiways 2', '4m']],
+        'petlas' => [['Imperium PT515', 'yaz'], ['Velox Sport PT741', 'yaz'], ['SnowMaster 2', 'kis'], ['Multi Action PT565', '4m']],
+        'starmaxx' => [['Novaro ST532', 'yaz'], ['Ultrasport ST760', 'yaz'], ['Icegripper W850', 'kis'], ['Maxx Out ST582', '4m']],
+        'falken' => [['Azenis FK520', 'yaz'], ['Ziex ZE310 Ecorun', 'yaz'], ['Eurowinter HS02', 'kis'], ['EuroAll Season AS210', '4m']],
+        'yokohama' => [['BluEarth-GT AE51', 'yaz'], ['Advan Sport V107', 'yaz'], ['BluEarth*Winter V906', 'kis'], ['BluEarth-4S AW21', '4m']],
+        'toyo' => [['Proxes Sport 2', 'yaz'], ['Proxes Comfort', 'yaz'], ['Observe S944', 'kis'], ['Celsius AS2', '4m']],
+        'kumho' => [['Ecsta PS71', 'yaz'], ['Ecowing ES31', 'yaz'], ['WinterCraft WP52', 'kis'], ['Solus 4S HA32', '4m']],
+        'nokian' => [['Wetproof 1', 'yaz'], ['Snowproof 2', 'kis'], ['Seasonproof 1', '4m']],
+        'vredestein' => [['Ultrac', 'yaz'], ['Wintrac Pro+', 'kis'], ['Quatrac', '4m']],
+        'bfgoodrich' => [['All-Terrain T/A KO2', 'suv'], ['Advantage', 'yaz'], ['g-Force Winter2', 'kis']],
+        'nexen' => [['N\'Fera Primus', 'yaz'], ['Winguard Sport 2', 'kis'], ['N\'blue 4Season 2', '4m']],
+        'firestone' => [['Roadhawk 2', 'yaz'], ['Winterhawk 4', 'kis'], ['Multiseason 2', '4m']],
+        'barum' => [['Bravuris 5HM', 'yaz'], ['Polaris 5', 'kis'], ['Quartaris 5', '4m']],
+        'fulda' => [['SportControl 2', 'yaz'], ['Kristall Control HP2', 'kis'], ['MultiControl', '4m']],
+        'sava' => [['Intensa HP2', 'yaz'], ['Eskimo HP2', 'kis'], ['All Weather', '4m']],
+        'debica' => [['Presto HP2', 'yaz'], ['Frigo HP2', 'kis'], ['Navigator 3', '4m']],
+        'kleber' => [['Dynaxer HP4', 'yaz'], ['Krisalp HP3', 'kis'], ['Quadraxer 3', '4m']],
+        'kormoran' => [['Ultra High Performance', 'yaz'], ['Snowpro b2', 'kis'], ['All Season', '4m']],
+        'riken' => [['Road Performance', 'yaz'], ['Snow', 'kis'], ['All Season', '4m']],
+        'semperit' => [['Speed-Life 3', 'yaz'], ['Speed-Grip 5', 'kis'], ['AllSeason-Grip', '4m']],
+        'general-tire' => [['Grabber AT3', 'suv'], ['Altimax One S', 'yaz'], ['Altimax Winter 3', 'kis']],
+        'gt-radial' => [['FE2', 'yaz'], ['WinterPro 2', 'kis'], ['4Seasons', '4m']],
+        'laufenn' => [['S Fit EQ+', 'yaz'], ['I Fit+', 'kis'], ['G Fit 4S', '4m']],
+    ],
+
+    'seasons' => [
+        'yaz' => ['label' => 'Yaz', 'cat' => 'Yaz Lastiği', 'img' => 'urun-yaz'],
+        'kis' => ['label' => 'Kış', 'cat' => 'Kış Lastiği', 'img' => 'urun-kis'],
+        '4m' => ['label' => '4 Mevsim', 'cat' => '4 Mevsim Lastik', 'img' => 'urun-4m'],
+        'suv' => ['label' => 'SUV / Arazi', 'cat' => 'SUV & 4x4', 'img' => 'urun-4m'],
+    ],
+
     'cars' => [
         'Fiat' => ['Egea' => ['195/55 R16', '205/55 R16'], 'Doblo' => ['195/60 R16C'], 'Fiorino' => ['175/70 R14C']],
         'Renault' => ['Clio' => ['185/65 R15', '205/45 R17'], 'Megane' => ['205/55 R16', '225/45 R17'], 'Taliant' => ['185/65 R15']],
@@ -161,12 +220,18 @@ return [
     | DOĞRULANACAK: Rot ayarı ve lastik oteli hizmetlerinin verildiğini işletmeyle teyit edin.
     */
     'services' => [
-        ['icon' => 'tire', 'name' => 'Lastik Satışı', 'text' => 'Yerli ve dünya markalarında yaz, kış, 4 mevsim, SUV ve hafif ticari lastik. Ebadınızı söyleyin, seçenekleri fiyatıyla çıkaralım.'],
-        ['icon' => 'swap', 'name' => 'Lastik Değişimi & Montaj', 'text' => 'Jantı çizmeyen makinelerle sökme-takma, sibop kontrolü ve doğru basınçla montaj. Mevsim geçişlerinde hızlı sıra.'],
-        ['icon' => 'balance', 'name' => 'Balans Ayarı', 'text' => 'Bilgisayarlı balansla direksiyondaki titreşimi ve düzensiz aşınmayı önleriz. Her yeni lastik takımında ücretsiz kontrol.'],
-        ['icon' => 'align', 'name' => 'Rot Ayarı', 'text' => 'Araç bir yana çekiyorsa ya da lastik tek taraftan yiyorsa rot ayarı gerekir. Ayar sonrası değerleri size gösteririz.'],
-        ['icon' => 'patch', 'name' => 'Lastik Tamiri', 'text' => 'Çivi, vida ve küçük delinmelerde içten mantar yama ile kalıcı onarım. Onarılamayacak hasarı açıkça söyleriz.'],
-        ['icon' => 'box', 'name' => 'Lastik Saklama', 'text' => 'Mevsimi biten lastiklerinizi temiz ve kuru ortamda saklarız; değişim zamanı geldiğinde hazır bekler.'],
+        ['slug' => 'satis', 'icon' => 'tire', 'img' => 'dukkan-ic', 'name' => 'Lastik Satışı', 'text' => 'Yerli ve dünya markalarında yaz, kış, 4 mevsim, SUV ve hafif ticari lastik. Ebadınızı söyleyin, seçenekleri fiyatıyla çıkaralım.',
+            'steps' => ['Ebadınızı ve aracınızı öğreniriz', 'Stoktaki seçenekleri fiyatlarıyla yan yana koyarız', 'Stokta yoksa tedarik süresini baştan söyleriz'], 'time' => 'Telefonda ya da dükkânda'],
+        ['slug' => 'montaj', 'icon' => 'swap', 'img' => 'usta-lastik', 'name' => 'Lastik Değişimi & Montaj', 'text' => 'Jantı çizmeyen makinelerle sökme-takma, sibop kontrolü ve doğru basınçla montaj. Mevsim geçişlerinde önceden arayın, sıra beklemeyin.',
+            'steps' => ['Eski lastiği jantı çizmeden sökeriz', 'Jant kenarını ve sibobu kontrol ederiz', 'Yeni lastiği takıp üretici basıncına şişiririz'], 'time' => '4 lastik için yaklaşık 30–45 dk'],
+        ['slug' => 'balans', 'icon' => 'balance', 'img' => 'garaj-lastik', 'name' => 'Balans Ayarı', 'text' => 'Bilgisayarlı balansla direksiyondaki titreşimi ve düzensiz aşınmayı önleriz. Yeni lastik montajında balans yapılır.',
+            'steps' => ['Tekerlek balans makinesinde döndürülür', 'Sapma gramı ve yeri ölçülür', 'Doğru noktaya balans ağırlığı takılır'], 'time' => 'Teker başına birkaç dakika'],
+        ['slug' => 'rot', 'icon' => 'align', 'img' => 'kaliper-kirmizi', 'name' => 'Rot Ayarı', 'text' => 'Araç bir yana çekiyorsa ya da lastik tek taraftan yiyorsa rot ayarı gerekir. Ayar sonrası değerleri size gösteririz.',
+            'steps' => ['Aracın mevcut açıları ölçülür', 'Toe ve kamber değerleri üretici aralığına getirilir', 'Ölçüm sonucunu sizinle paylaşırız'], 'time' => 'Yaklaşık 30 dk'],
+        ['slug' => 'tamir', 'icon' => 'patch', 'img' => 'dis-desen', 'name' => 'Lastik Tamiri', 'text' => 'Çivi, vida ve küçük delinmelerde içten mantar yama ile kalıcı onarım. Onarılamayacak hasarı açıkça söyleriz.',
+            'steps' => ['Delik yeri bulunur, lastik içten kontrol edilir', 'Uygunsa içten mantar yama yapılır', 'Yanak hasarı gibi onarılamayan durumu açıkça söyleriz'], 'time' => 'Genelde 20–30 dk'],
+        ['slug' => 'saklama', 'icon' => 'box', 'img' => 'dukkan-raf-ic', 'name' => 'Lastik Saklama', 'text' => 'Mevsimi biten lastiklerinizi temiz ve kuru ortamda saklarız; değişim zamanı geldiğinde hazır bekler.',
+            'steps' => ['Lastikler etiketlenir', 'Kuru, güneş görmeyen rafta saklanır', 'Değişim zamanı arayın, hazırlayalım'], 'time' => 'Sezon boyunca'],
     ],
 
     /*

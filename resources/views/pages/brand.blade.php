@@ -33,6 +33,10 @@
     </div>
 </section>
 
+@if (count($models))
+@include('partials.products', ['title' => $brand['name'] . ' lastik modelleri', 'eyebrow' => 'Öne çıkan desenler', 'items' => $models])
+@endif
+
 <section class="mini-cats">
     <div class="wrap">
         <div class="section-head"><p class="eyebrow">{{ $brand['name'] }} ile</p><h2 class="h2" data-split>Hangi lastiği arıyorsunuz?</h2></div>

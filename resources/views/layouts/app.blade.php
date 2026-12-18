@@ -8,6 +8,7 @@
     <meta name="description" content="{{ $description ?? config('site.tagline') }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta name="theme-color" content="#0a0a0b">
+    @if (config('site.gsc'))<meta name="google-site-verification" content="{{ config('site.gsc') }}">@endif
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
@@ -25,11 +26,12 @@
 
     <link rel="preload" href="{{ asset('fonts/anton-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=5.0.1">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=6.0.0">
 
     @include('partials.schema')
 </head>
 <body class="{{ $bodyClass ?? '' }}">
+    <div class="curtain" aria-hidden="true" data-curtain><span class="curtain__logo">@include('partials.icon', ['n' => 'logo'])</span></div>
     <a class="skip" href="#icerik">İçeriğe geç</a>
 
     @include('partials.header')
@@ -40,12 +42,15 @@
 
     @include('partials.footer')
 
-    <a class="fab" href="tel:{{ config('site.phone_e164') }}" aria-label="Hemen arayın: {{ config('site.phone') }}">
-        @include('partials.icon', ['n' => 'phone'])
-        <span>Hemen ara</span>
-    </a>
+    <nav class="dock" aria-label="Hızlı iletişim">
+        <a href="tel:{{ config('site.phone_e164') }}">@include('partials.icon', ['n' => 'phone'])<span>Ara</span></a>
+        @if (config('site.whatsapp'))<a href="https://wa.me/{{ config('site.whatsapp') }}" target="_blank" rel="noopener">@include('partials.icon', ['n' => 'whatsapp'])<span>WhatsApp</span></a>@endif
+        <a href="https://www.google.com/maps/dir/?api=1&destination={{ config('site.geo.lat') }},{{ config('site.geo.lng') }}" target="_blank" rel="noopener">@include('partials.icon', ['n' => 'pin'])<span>Yol tarifi</span></a>
+        <a class="dock__main" href="{{ route('contact') }}#teklif">@include('partials.icon', ['n' => 'tire'])<span>Teklif al</span></a>
+    </nav>
+    <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em data-cursor-label></em></span></div>
 
-    <script src="{{ asset('js/site.js') }}?v=5.0.1" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=6.0.0" defer></script>
     @stack('scripts')
 </body>
 </html>

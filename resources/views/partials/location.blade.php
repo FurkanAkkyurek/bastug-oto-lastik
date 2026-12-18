@@ -9,8 +9,12 @@
                 <li>@include('partials.icon', ['n' => 'phone'])<a href="tel:{{ config('site.phone_e164') }}">{{ config('site.phone') }}</a></li>
                 <li>@include('partials.icon', ['n' => 'clock'])<span>@foreach (config('site.hours') as $h){{ $h['days'] }}: {{ $h['time'] }}@if (! $loop->last)<br>@endif @endforeach</span></li>
             </ul>
+            <div class="location__access">
+                <p class="location__h">Nasıl gelinir?</p>
+                <ol>@foreach (config('site.access') as $t)<li>{{ $t }}</li>@endforeach</ol>
+            </div>
             <div class="location__btns">
-                <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&destination={{ $ll }}" target="_blank" rel="noopener">Yol tarifi @include('partials.icon', ['n' => 'arrow'])</a>
+                <a class="btn btn--red" data-magnetic href="https://www.google.com/maps/dir/?api=1&destination={{ $ll }}" target="_blank" rel="noopener">Yol tarifi @include('partials.icon', ['n' => 'arrow'])</a>
                 <a class="btn btn--line" href="tel:{{ config('site.phone_e164') }}">Ara</a>
             </div>
         </div>
