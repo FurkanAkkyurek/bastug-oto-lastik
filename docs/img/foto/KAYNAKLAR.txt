@@ -14,3 +14,10 @@ dis-desen                https://unsplash.com/photos/four-vehicle-tires--gqb3xbG
 lastik-cesit             https://unsplash.com/photos/assorted-verhicle-tire-lot-ud0twV98uvg
 
 İşletmenin kendi fotoğrafları geldiğinde aynı dosya adlarıyla değiştirilebilir (1600 px ve -800 px sürümleri).
+
+--- 18 Aralık 2026 (v6.1) ---
+Aşağıdaki dosyalar işletmenin Google Haritalar profilindeki kendi dükkân/atölye fotoğraflarıyla değiştirildi
+(işletme sahibi Baştuğ'a ait olduğunu teyit etti). Orijinaller: Görseller/google-foto/orijinal/
+  usta-lastik, garaj-lastik (balans makinesi), dis-desen (jant rafı), lastik-cesit (lastik rafı)
+Yeni eklenenler: atolye (rot/lift alanı), atolye2 (akü hizmeti görseli), kompresor (yedek)
+Eski Unsplash sürümleri: _gecici/yedek-v6/foto/
