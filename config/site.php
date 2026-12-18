@@ -173,6 +173,21 @@ return [
 
     'instagram' => env('SITE_INSTAGRAM', ''),
 
+    // Ürün fotoğrafı olan modeller (public/img/lastik/{dosya}.webp). Diğer modellerde desen çizimi gösterilir.
+    'photos' => [
+        'michelin|Primacy 4+' => 'michelin', 'continental|PremiumContact 7' => 'continental', 'bridgestone|Blizzak LM005' => 'bridgestone',
+        'goodyear|Vector 4Seasons Gen-3' => 'goodyear', 'pirelli|Cinturato P7' => 'pirelli', 'hankook|Kinergy 4S 2' => 'hankook',
+        'lassa|Snoways 4' => 'lassa', 'petlas|Velox Sport PT741' => 'petlas', 'starmaxx|Novaro ST532' => 'starmaxx', 'bfgoodrich|All-Terrain T/A KO2' => 'bfgoodrich',
+    ],
+
+    // Güven şeridi (sayfa başlıklarının altında)
+    'trust' => [
+        ['n' => '2002', 'u' => '', 't' => 'den beri Karaman\'da'],
+        ['n' => '4,7', 'u' => '★', 't' => '154 Google yorumu'],
+        ['n' => '30', 'u' => '', 't' => 'marka, yerliden premiuma'],
+        ['n' => '1', 'u' => '', 't' => 'ziyarette montaj + balans'],
+    ],
+
     'credit' => ['label' => 'Fuli Creative', 'url' => 'https://fulicreative.com/'],
 
     /*
@@ -180,7 +195,7 @@ return [
     */
     'categories' => [
         [
-            'slug' => 'yaz-lastigi',
+            'slug' => 'yaz-lastigi', 'tire' => 'continental',
             'image' => 'yaz-yol',
             'name' => 'Yaz Lastiği',
             'temp' => '+7 °C üstü',
@@ -189,7 +204,7 @@ return [
             'points' => ['Kuru yolda yüksek tutuş', 'Düşük yuvarlanma direnci, daha az yakıt', 'Sessiz ve konforlu sürüş'],
         ],
         [
-            'slug' => 'kis-lastigi',
+            'slug' => 'kis-lastigi', 'tire' => 'bridgestone',
             'image' => 'kis-kar',
             'name' => 'Kış Lastiği',
             'temp' => '+7 °C altı',
@@ -198,7 +213,7 @@ return [
             'points' => ['3PMSF kar sertifikalı seçenekler', 'Buzda kısa fren mesafesi', 'Zorunlu kış lastiği dönemine uygun'],
         ],
         [
-            'slug' => '4-mevsim-lastik',
+            'slug' => '4-mevsim-lastik', 'tire' => 'goodyear',
             'image' => 'dort-mevsim-stok',
             'name' => '4 Mevsim Lastik',
             'temp' => 'Yıl boyu',
@@ -207,7 +222,7 @@ return [
             'points' => ['Yılda iki kez değişim gerekmez', 'Kar sertifikalı modeller', 'Şehir içi kullanım için ideal'],
         ],
         [
-            'slug' => 'suv-4x4-lastik',
+            'slug' => 'suv-4x4-lastik', 'tire' => 'bfgoodrich',
             'image' => 'suv-arazi',
             'name' => 'SUV & 4x4',
             'temp' => 'Asfalt & arazi',
@@ -216,7 +231,7 @@ return [
             'points' => ['H/T, A/T ve M/T seçenekleri', 'Güçlendirilmiş yanak', 'Yüksek yük endeksi'],
         ],
         [
-            'slug' => 'hafif-ticari-lastik',
+            'slug' => 'hafif-ticari-lastik', 'tire' => 'petlas',
             'image' => 'ticari-van',
             'name' => 'Hafif Ticari',
             'temp' => 'Yük & dayanıklılık',
