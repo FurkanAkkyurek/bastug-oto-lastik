@@ -20,7 +20,7 @@
         @endforeach
     </div>
     <div class="wrap prods__foot">
-        <p class="prods__note">Görseller desen tipini temsil eden çizimlerdir. Her model her ebatta üretilmez; aracınıza uygun seçenekleri ve stok durumunu telefonda netleştiririz.</p>
+        <p class="prods__note">Fotoğraflar üreticilerin ürün görselleridir; fotoğrafı olmayan modellerde desen çizimi gösterilir. Her model her ebatta üretilmez; aracınıza uygun seçenekleri ve stok durumunu telefonda netleştiririz.</p>
         <div class="prods__nav">
             <button type="button" data-rail-prev aria-label="Geri">@include('partials.icon', ['n' => 'left'])</button>
             <button type="button" data-rail-next aria-label="İleri">@include('partials.icon', ['n' => 'right'])</button>

@@ -9,8 +9,9 @@
     <div class="wrap finder__grid">
         <div class="finder__visual" aria-hidden="true">
             <div class="finder__tire" data-finder-tire>
-                <img src="{{ asset('img/urun-yaz.webp') }}" alt="" width="1000" height="1000" loading="lazy" data-finder-img>
+                <img src="{{ asset('img/lastik/continental.webp') }}" alt="" width="700" height="700" loading="lazy" data-finder-img>
             </div>
+            <p class="finder__model" data-finder-model>Örnek: Continental PremiumContact 7</p>
             <p class="finder__code" data-finder-code><span>205</span>/<span>55</span> R<span>16</span></p>
         </div>
 
@@ -44,8 +45,8 @@
             </div>
 
             <div class="finder__season" role="group" aria-label="Mevsim">
-                @foreach (['yaz' => 'Yaz', 'kis' => 'Kış', '4m' => '4 Mevsim'] as $k => $l)
-                    <button type="button" data-f-season="{{ $k }}" @class(['is-on' => $k === 'yaz'])>{{ $l }}</button>
+                @foreach (['yaz' => ['Yaz', 'continental', 'Continental PremiumContact 7', 'sun'], 'kis' => ['Kış', 'bridgestone', 'Bridgestone Blizzak LM005', 'snow'], '4m' => ['4 Mevsim', 'goodyear', 'Goodyear Vector 4Seasons Gen-3', 'leaf']] as $k => [$l, $img, $mdl, $ic])
+                    <button type="button" data-f-season="{{ $k }}" data-img="{{ asset('img/lastik/' . $img . '.webp') }}" data-model="Örnek: {{ $mdl }}" @class(['is-on' => $k === 'yaz'])><i class="finder__sico finder__sico--{{ $k }}" aria-hidden="true"></i>{{ $l }}</button>
                 @endforeach
             </div>
 
