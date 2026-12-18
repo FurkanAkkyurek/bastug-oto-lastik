@@ -1157,3 +1157,24 @@ a.service:hover .service__more { opacity: 1; }
 .footer__col > a.footer__rating:hover { color: var(--ink); transform: translateY(-2px); }
 .footer__rating strong { color: var(--ink); }
 .brands-band, .picker, .services, .reviews, .location, .mini-cats, .faq { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* =========================================================
+   v6.1 — sadeleştirme ve düzeltmeler
+   ========================================================= */
+/* sabitlenen sahneler kısaltıldı (sayfa ~2.500 px kısaldı) */
+.r3d { height: 260vh; }
+.process { height: 250vh; }
+/* tablet: menü hapı + burger birlikte görünüp header'ı iki satıra bölüyordu */
+@media (max-width: 1100px) {
+    .nav__pill { display: none; }
+    .nav__inner { grid-template-columns: 1fr auto; }
+}
+@media (max-width: 900px) {
+    .r3d { height: 230vh; }
+    .process { height: auto; }
+}
+/* marka şeridi: 60 lastik görseli yerine hafif kırmızı nokta */
+.mdot { flex: none; align-self: center; width: .26em; height: .26em; margin: 0 .7em; border-radius: 50%; background: var(--red); }
+.marquee--rev .mdot { background: currentColor; opacity: .35; }
+/* ana sayfa SSS */
+.faq#sss { scroll-margin-top: calc(var(--navh) + 20px); }
