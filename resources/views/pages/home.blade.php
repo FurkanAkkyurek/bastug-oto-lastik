@@ -139,28 +139,6 @@
 {{-- 7. Öne çıkan lastikler --}}
 @include('partials.products', ['title' => 'Öne çıkan lastikler', 'items' => $featured])
 
-{{-- 8. Avelon fotoğrafı --}}
-<section class="drive" data-drive>
-    <div class="wrap">
-        <div class="drive__frame" data-reveal>
-            <div class="drive__media">
-                @include('partials.photo', ['name' => 'kaliper-kirmizi', 'alt' => 'Kırmızı fren kaliperli siyah jant ve lastik', 'class' => 'drive__img'])
-            </div>
-            <div class="drive__shade" aria-hidden="true"></div>
-            <div class="drive__inner">
-                <div class="drive__note" data-reveal>
-                    <span class="hero__rating">
-                        <span class="stars">@for ($s = 0; $s < 5; $s++)@include('partials.icon', ['n' => 'star'])@endfor</span>
-                        <span><strong>{{ config('site.google.rating') }}</strong> · {{ config('site.google.reviews') }} Google yorumu</span>
-                    </span>
-                    <p>Montaj · Balans · Rot · Tamir</p>
-                </div>
-                <p class="drive__claim" data-split><span>Her mevsim</span><br>doğru lastik</p>
-            </div>
-        </div>
-    </div>
-</section>
-
 {{-- 9. Marka şeridi --}}
 <section class="brands-band">
     <div class="wrap">
@@ -171,7 +149,7 @@
         <div class="marquee {{ $row ? 'marquee--rev' : '' }}">
             <div class="marquee__track">
                 @for ($k = 0; $k < 2; $k++)
-                    @foreach ($list as $b)<a href="{{ route('brand', $b['slug']) }}" @if ($k) tabindex="-1" aria-hidden="true" @endif>{{ $b['name'] }}</a>@include('partials.wheel', ['class' => 'wheel--dot'])@endforeach
+                    @foreach ($list as $b)<a href="{{ route('brand', $b['slug']) }}" @if ($k) tabindex="-1" aria-hidden="true" @endif>{{ $b['name'] }}</a><i class="mdot" aria-hidden="true"></i>@endforeach
                 @endfor
             </div>
         </div>
@@ -249,6 +227,18 @@
 {{-- 12. Google yorumları --}}
 @include('partials.reviews')
 
+{{-- 12b. Sık sorulanlar --}}
+<section class="faq" id="sss">
+    <div class="wrap faq__grid">
+        <div><p class="eyebrow">Sık sorulanlar</p><h2 class="h2" data-split>Merak edilenler</h2></div>
+        <div class="faq__list">
+            @foreach (config('site.faq') as $f)
+                <details><summary>{{ $f['q'] }}</summary><p>{{ $f['a'] }}</p></details>
+            @endforeach
+        </div>
+    </div>
+</section>
+
 {{-- 13. Teklif --}}
 <section class="quote" id="teklif-al">
     <div class="wrap quote__grid">
@@ -268,5 +258,5 @@
 
 @push('scripts')
 <script src="{{ asset('js/vendor/three.min.js') }}" defer></script>
-<script src="{{ asset('js/tire3d.js') }}?v=6.0.0" defer></script>
+<script src="{{ asset('js/tire3d.js') }}?v=6.1.0" defer></script>
 @endpush
