@@ -26,7 +26,7 @@
 
     <link rel="preload" href="{{ asset('fonts/anton-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=6.1.0">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=7.0.0">
 
     @include('partials.schema')
 </head>
@@ -48,9 +48,17 @@
         <a href="https://www.google.com/maps/dir/?api=1&destination={{ config('site.geo.lat') }},{{ config('site.geo.lng') }}" target="_blank" rel="noopener">@include('partials.icon', ['n' => 'pin'])<span>Yol tarifi</span></a>
         <a class="dock__main" href="{{ route('contact') }}#teklif">@include('partials.icon', ['n' => 'tire'])<span>Teklif al</span></a>
     </nav>
+    {{-- Sabit hızlı butonlar: destek (WhatsApp), ara, yukarı çık --}}
+    <div class="qfab" data-fab>
+        <a class="qfab__btn qfab__btn--top" href="#icerik" data-totop aria-label="Sayfanın başına dön">@include('partials.icon', ['n' => 'up'])<span>Yukarı</span></a>
+        <a class="qfab__btn qfab__btn--call" href="tel:{{ config('site.phone_e164') }}" aria-label="Hemen ara: {{ config('site.phone') }}">@include('partials.icon', ['n' => 'phone'])<span>Hemen ara</span></a>
+        @if (config('site.whatsapp'))
+        <a class="qfab__btn qfab__btn--wa" href="https://wa.me/{{ config('site.whatsapp') }}?text={{ rawurlencode('Merhaba, lastik hakkında bilgi almak istiyorum.') }}" target="_blank" rel="noopener" aria-label="WhatsApp destek">@include('partials.icon', ['n' => 'whatsapp'])<span>Destek · WhatsApp</span><i aria-hidden="true"></i></a>
+        @endif
+    </div>
     <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em data-cursor-label></em></span></div>
 
-    <script src="{{ asset('js/site.js') }}?v=6.1.0" defer></script>
+    <script src="{{ asset('js/site.js') }}?v=7.0.0" defer></script>
     @stack('scripts')
 </body>
 </html>
