@@ -91,8 +91,8 @@ return [
     // Öne çıkan desenler (üreticilerin güncel serileri). Stok ve ebat durumu değişir.
     // season: yaz | kis | 4m | suv
     'about' => [
-        'title' => 'Tekmarsan Sanayi\'de mahallenin lastikçisi',
-        'text' => 'Baştuğ Oto Lastik, Karaman Tekmarsan Sanayi Sitesi\'nde lastik satışı, montaj, balans ve tamir yapan bir esnaf dükkânıdır. Google\'daki 154 yorumda müşterilerimizin en çok söylediği şey aynı: güler yüz, dürüstlük ve işini takip eden ustalar.',
+        'title' => '2002\'den beri Karaman\'ın lastikçisi',
+        'text' => 'Baştuğ Oto Lastik, 2002\'den beri Karaman\'da lastik satışı, montaj, balans ve tamir yapan bir esnaf dükkânıdır; bugün Tekmarsan Sanayi Sitesi\'ndeyiz ve Starmaxx yetkili bayisiyiz. Dükkânın başında Hasan ve Süleyman Baştuğ ustalar var. Google\'daki 154 yorumda müşterilerimizin en çok söylediği şey aynı: güler yüz, dürüstlük ve işini takip eden ustalar.',
         'promises' => [
             ['t' => 'Stoktaki ebatlarda aynı gün', 'd' => 'Lastik stoktaysa satış, montaj ve balans aynı ziyarette biter.'],
             ['t' => 'Stokta yoksa net süre', 'd' => 'Ebadınız rafta yoksa tedarik süresini ve fiyatı baştan söyleriz.'],
@@ -107,6 +107,7 @@ return [
         ['q' => 'Delinen lastik tamir edilebilir mi?', 'a' => 'Diş kısmındaki çivi ve vida delikleri çoğu zaman içten mantar yama ile kalıcı onarılır. Yanaktaki hasar ya da büyük kesikler güvenli şekilde onarılamaz; bunu açıkça söyleriz.'],
         ['q' => 'Kış lastiği zorunlu mu?', 'a' => 'Ticari araçlar için kış lastiği dönemi her yıl 1 Aralık – 1 Nisan arasıdır; tarihler valilik kararıyla değişebilir. Binek araçlar için zorunlu olmasa da Karaman kışlarında güvenlik için öneririz.'],
         ['q' => 'Balans ne sıklıkla yapılmalı?', 'a' => "Her lastik değişiminde ve yaklaşık her 10.000 km'de bir. Direksiyonda titreme hissediyorsanız beklemeyin."],
+        ['q' => 'Lastik alırken yol yardımı veriliyor mu?', 'a' => 'Lassa ve Bridgestone binek ve hafif ticari lastiklerde 2 lastik alımında 6 ay, 4 lastik alımında 1 yıl yol yardımı hizmeti verilir. Güncel kampanya koşullarını dükkânda sorabilirsiniz.'],
         ['q' => 'Ebadımı bilmiyorum, ne yapmalıyım?', 'a' => 'Lastiğin yanağındaki ölçüyü (ör. 205/55 R16) yazmanız yeterli. Bilmiyorsanız aracınızın marka, model ve yılını söyleyin; uygun ebatları biz buluruz.'],
     ],
 
@@ -236,17 +237,21 @@ return [
             'steps' => ['Eski lastiği jantı çizmeden sökeriz', 'Jant kenarını ve sibobu kontrol ederiz', 'Yeni lastiği takıp üretici basıncına şişiririz'], 'time' => '4 lastik için yaklaşık 30–45 dk'],
         ['slug' => 'balans', 'icon' => 'balance', 'img' => 'garaj-lastik', 'name' => 'Balans Ayarı', 'text' => 'Bilgisayarlı balansla direksiyondaki titreşimi ve düzensiz aşınmayı önleriz. Yeni lastik montajında balans yapılır.',
             'steps' => ['Tekerlek balans makinesinde döndürülür', 'Sapma gramı ve yeri ölçülür', 'Doğru noktaya balans ağırlığı takılır'], 'time' => 'Teker başına birkaç dakika'],
-        ['slug' => 'rot', 'icon' => 'align', 'img' => 'kaliper-kirmizi', 'name' => 'Rot Ayarı', 'text' => 'Araç bir yana çekiyorsa ya da lastik tek taraftan yiyorsa rot ayarı gerekir. Ayar sonrası değerleri size gösteririz.',
+        ['slug' => 'rot', 'icon' => 'align', 'img' => 'atolye', 'name' => 'Rot Ayarı', 'text' => 'Araç bir yana çekiyorsa ya da lastik tek taraftan yiyorsa rot ayarı gerekir. Ayar sonrası değerleri size gösteririz.',
             'steps' => ['Aracın mevcut açıları ölçülür', 'Toe ve kamber değerleri üretici aralığına getirilir', 'Ölçüm sonucunu sizinle paylaşırız'], 'time' => 'Yaklaşık 30 dk'],
         ['slug' => 'tamir', 'icon' => 'patch', 'img' => 'dis-desen', 'name' => 'Lastik Tamiri', 'text' => 'Çivi, vida ve küçük delinmelerde içten mantar yama ile kalıcı onarım. Onarılamayacak hasarı açıkça söyleriz.',
             'steps' => ['Delik yeri bulunur, lastik içten kontrol edilir', 'Uygunsa içten mantar yama yapılır', 'Yanak hasarı gibi onarılamayan durumu açıkça söyleriz'], 'time' => 'Genelde 20–30 dk'],
         ['slug' => 'saklama', 'icon' => 'box', 'img' => 'dukkan-raf-ic', 'name' => 'Lastik Saklama', 'text' => 'Mevsimi biten lastiklerinizi temiz ve kuru ortamda saklarız; değişim zamanı geldiğinde hazır bekler.',
             'steps' => ['Lastikler etiketlenir', 'Kuru, güneş görmeyen rafta saklanır', 'Değişim zamanı arayın, hazırlayalım'], 'time' => 'Sezon boyunca'],
+        ['slug' => 'aku', 'icon' => 'bolt', 'img' => 'atolye2', 'name' => 'Akü Satışı & Şarj', 'text' => 'Akünüz zayıfladıysa ölçer, gerekiyorsa şarj eder ya da aracınıza uygun yeni aküyü takarız.',
+            'steps' => ['Akü voltajı ve şarj durumu ölçülür', 'Kurtarılabilecek akü şarj edilir', 'Gerekirse aracınıza uygun akü takılır'], 'time' => 'Genelde 15–30 dk'],
+        ['slug' => 'zincir', 'icon' => 'shield', 'img' => 'kis-kar', 'name' => 'Kar Zinciri', 'text' => 'Kışın yolda kalmayın: lastik ebadınıza uygun kar zincirini bulur, nasıl takılacağını gösteririz.',
+            'steps' => ['Lastik ebadınıza uygun zincir seçilir', 'Takma ve çıkarma gösterilir', 'Gerekirse dükkânda deneme yapılır'], 'time' => 'Birkaç dakika'],
     ],
 
     /*
     | Markalar — /markalar ve /markalar/{slug} sayfaları.
-    | Stok durumu markaya ve ebada göre değişir; site yetkili bayilik iddia etmez.
+    | Stok durumu markaya ve ebada göre değişir. Yetkili bayilik: yalnızca Starmaxx (işletme teyit etti, 18 Ara 2026).
     */
     'brands' => [
         ['slug' => 'michelin', 'name' => 'Michelin', 'country' => 'Fransa', 'tier' => 'premium', 'series' => ['Primacy', 'Pilot Sport', 'CrossClimate', 'Alpin'], 'text' => 'Uzun ömrü ve ıslak zemindeki dengesiyle bilinen Fransız marka. Binek, SUV ve hafif ticari araçlar için geniş ürün yelpazesi sunar.'],
@@ -259,7 +264,7 @@ return [
         ['slug' => 'yokohama', 'name' => 'Yokohama', 'country' => 'Japonya', 'tier' => 'premium', 'series' => ['Advan', 'BluEarth', 'Geolandar'], 'text' => 'Japon mühendisliği; sessiz BluEarth ve SUV için Geolandar serileri öne çıkar.'],
         ['slug' => 'lassa', 'name' => 'Lassa', 'country' => 'Türkiye', 'tier' => 'yerli', 'series' => ['Driveways', 'Competus', 'Snoways', 'Multiways'], 'text' => 'Türkiye\'de üretilen, yaygın servis ağı ve uygun fiyatıyla en çok tercih edilen yerli markalardan.'],
         ['slug' => 'petlas', 'name' => 'Petlas', 'country' => 'Türkiye', 'tier' => 'yerli', 'series' => ['Velox', 'Imperium', 'Explero', 'SnowMaster'], 'text' => 'Kırşehir\'de üretilen yerli marka; binek, SUV ve tarım lastiklerinde geniş seçenek sunar.'],
-        ['slug' => 'starmaxx', 'name' => 'Starmaxx', 'country' => 'Türkiye', 'tier' => 'yerli', 'series' => [], 'text' => 'Ekonomik fiyatlı binek ve hafif ticari lastik arayanlar için yerli bir seçenek.'],
+        ['slug' => 'starmaxx', 'name' => 'Starmaxx', 'country' => 'Türkiye', 'tier' => 'yerli', 'series' => [], 'text' => 'Ekonomik fiyatlı binek ve hafif ticari lastik arayanlar için yerli bir seçenek. Baştuğ Oto Lastik, Karaman\'da Starmaxx yetkili bayisidir.'],
         ['slug' => 'kumho', 'name' => 'Kumho', 'country' => 'Güney Kore', 'tier' => 'orta', 'series' => ['Ecsta', 'Solus', 'WinterCraft', 'Crugen'], 'text' => 'Spor sürüş için Ecsta, konfor için Solus serisiyle uygun fiyatlı Koreli marka.'],
         ['slug' => 'falken', 'name' => 'Falken', 'country' => 'Japonya', 'tier' => 'orta', 'series' => ['Azenis', 'Ziex', 'Eurowinter', 'Wildpeak'], 'text' => 'Sumitomo grubuna ait Japon marka; performans ve fiyat dengesi iyidir.'],
         ['slug' => 'toyo', 'name' => 'Toyo', 'country' => 'Japonya', 'tier' => 'orta', 'series' => ['Proxes', 'Open Country', 'Observe'], 'text' => 'Özellikle SUV ve arazi lastiği Open Country serisiyle tanınan Japon marka.'],
