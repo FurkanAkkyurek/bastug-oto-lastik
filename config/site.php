@@ -21,10 +21,10 @@ return [
 
     // WhatsApp numarası (ör. '905xxxxxxxxx'). Boşken teklif formu e-posta ile gönderilir.
     'gsc' => env('SITE_GSC'), // Google Search Console doğrulama kodu (yalnızca içerik kısmı)
-    'whatsapp' => env('SITE_WHATSAPP', ''),
+    'whatsapp' => env('SITE_WHATSAPP', '905352875298'),
 
     // Teklif formlarının gideceği adres. Boşsa talepler storage/logs/laravel.log'a yazılır.
-    'email' => env('SITE_EMAIL', ''),
+    'email' => env('SITE_EMAIL', 'bastugoto@hotmail.com'),
 
     'address' => [
         'line' => 'Tekmarsan Sanayi Sitesi, Hamidiye Mah.',
@@ -84,7 +84,7 @@ return [
         ['t' => 'Ebadı söyleyin', 'd' => 'Telefonla, formla ya da gelip lastiği gösterin. Yanaktaki ölçü yeterli.', 'img' => 'dis-desen'],
         ['t' => 'Seçenekleri görün', 'd' => 'Bütçenize ve kullanımınıza uygun markaları fiyatlarıyla yan yana koyarız.', 'img' => 'lastik-cesit'],
         ['t' => 'Montaj & balans', 'd' => 'Jantı çizmeden sökme-takma, sibop kontrolü ve bilgisayarlı balans.', 'img' => 'usta-lastik'],
-        ['t' => 'Güvenle yola çıkın', 'd' => 'Basıncı ayarlarız; eski lastiğinizi teslim eder ya da saklarız.', 'img' => 'yaz-yol'],
+        ['t' => 'Güvenle yola çıkın', 'd' => 'Basıncı ayarlarız; eski lastiğinizi teslim eder ya da saklarız.', 'img' => 'garaj-lastik'],
     ],
 
     // Lastik bulucu: yaygın araçların fabrika ebatları (yaklaşık; kapı etiketiyle doğrulanmalı)
@@ -98,6 +98,16 @@ return [
             ['t' => 'Stokta yoksa net süre', 'd' => 'Ebadınız rafta yoksa tedarik süresini ve fiyatı baştan söyleriz.'],
             ['t' => 'Fiyat önce, iş sonra', 'd' => 'Lastik, montaj ve balans ücretini işe başlamadan söyleriz.'],
         ],
+    ],
+
+    // Sık sorulan sorular: ana sayfa ve Hizmetler sayfasında gösterilir, FAQPage şemasına da girer.
+    'faq' => [
+        ['q' => 'Lastik değişimi ne kadar sürer?', 'a' => 'Dört lastiğin sökme-takma ve balansı yoğunluğa göre genellikle 30–45 dakika sürer. Mevsim geçişlerinde önceden aramanızı öneririz.'],
+        ['q' => 'Lastiklerimi ne zaman değiştirmeliyim?', 'a' => "Diş derinliği 1,6 mm'ye indiğinde yasal olarak, kış lastiğinde 4 mm'nin altında ise performans açısından değişim gerekir. Yanakta çatlak, şişlik varsa ya da lastik 5–6 yaşını geçtiyse de kontrol ettirin."],
+        ['q' => 'Delinen lastik tamir edilebilir mi?', 'a' => 'Diş kısmındaki çivi ve vida delikleri çoğu zaman içten mantar yama ile kalıcı onarılır. Yanaktaki hasar ya da büyük kesikler güvenli şekilde onarılamaz; bunu açıkça söyleriz.'],
+        ['q' => 'Kış lastiği zorunlu mu?', 'a' => 'Ticari araçlar için kış lastiği dönemi her yıl 1 Aralık – 1 Nisan arasıdır; tarihler valilik kararıyla değişebilir. Binek araçlar için zorunlu olmasa da Karaman kışlarında güvenlik için öneririz.'],
+        ['q' => 'Balans ne sıklıkla yapılmalı?', 'a' => "Her lastik değişiminde ve yaklaşık her 10.000 km'de bir. Direksiyonda titreme hissediyorsanız beklemeyin."],
+        ['q' => 'Ebadımı bilmiyorum, ne yapmalıyım?', 'a' => 'Lastiğin yanağındaki ölçüyü (ör. 205/55 R16) yazmanız yeterli. Bilmiyorsanız aracınızın marka, model ve yılını söyleyin; uygun ebatları biz buluruz.'],
     ],
 
     'access' => [
