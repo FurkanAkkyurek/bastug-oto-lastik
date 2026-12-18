@@ -12,6 +12,8 @@
     'crumb' => [[null, 'İletişim']],
 ])
 
+@include('partials.trust')
+
 <section class="contact-cards">
     <div class="wrap contact-cards__grid">
         <a class="ccard" href="tel:{{ config('site.phone_e164') }}" data-reveal>
@@ -32,16 +34,7 @@
     </div>
 </section>
 
-<section class="quote">
-    <div class="wrap quote__grid">
-        <div class="quote__intro">
-            <p class="eyebrow">Teklif formu</p>
-            <h2 class="h2" data-split>Lastik teklifi alın</h2>
-            <p class="muted">Ebat, tür ve marka tercihinizi bırakın; stok ve fiyat bilgisiyle sizi arayalım.</p>
-        </div>
-        @include('partials.quote-form', ['categories' => $categories, 'brands' => $brands])
-    </div>
-</section>
+@include('partials.faq-quote', ['categories' => $categories, 'brands' => $brands])
 
 @include('partials.location')
 @endsection

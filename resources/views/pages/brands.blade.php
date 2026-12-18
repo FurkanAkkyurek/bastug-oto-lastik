@@ -12,6 +12,20 @@
     'crumb' => [[null, 'Markalar']],
 ])
 
+@include('partials.trust')
+
+<section class="bstar">
+    <div class="wrap bstar__inner" data-reveal>
+        <img class="bstar__tire" src="{{ asset('img/lastik/starmaxx.webp') }}" alt="Starmaxx Novaro ST532 lastik" width="300" height="300" loading="lazy">
+        <div class="bstar__text">
+            <p class="eyebrow eyebrow--light">Yetkili bayi</p>
+            <h2>Karaman <strong>Starmaxx</strong> yetkili bayisi</h2>
+            <p>Starmaxx'ın yaz, kış ve 4 mevsim serilerinde yetkili bayi fiyatı ve garanti. Diğer markaları da stoktan ya da siparişle sağlıyoruz.</p>
+        </div>
+        <a class="btn btn--light" href="{{ route('brand', 'starmaxx') }}">Starmaxx modelleri @include('partials.icon', ['n' => 'arrow'])</a>
+    </div>
+</section>
+
 <section class="brandlist" data-filter>
     <div class="wrap">
         <div class="filters" role="toolbar" aria-label="Segment filtresi">
@@ -31,7 +45,8 @@
                         @if ($b['series'])
                             <span class="bcard__series">{{ implode(' · ', array_slice($b['series'], 0, 3)) }}</span>
                         @endif
-                        @include('partials.wheel')
+                        @php $ph = collect(config('site.photos'))->first(fn ($v, $k) => str_starts_with($k, $b['slug'] . '|')); @endphp
+                        @if ($ph)<img class="bcard__tire" src="{{ asset('img/lastik/' . $ph . '.webp') }}" alt="" width="160" height="160" loading="lazy">@else @include('partials.wheel') @endif
                         <span class="bcard__go">@include('partials.icon', ['n' => 'arrow'])</span>
                     </a>
                 @endforeach
@@ -40,10 +55,7 @@
     </div>
 </section>
 
-<section class="cta-band dark">
-    <div class="wrap cta-band__inner">
-        <h2 class="h2" data-split>Listede yok mu? Sipariş edelim.</h2>
-        <a class="btn btn--light" href="{{ route('contact') }}#teklif">Teklif iste @include('partials.icon', ['n' => 'arrow'])</a>
-    </div>
-</section>
+@include('partials.products', ['title' => 'Öne çıkan lastikler', 'items' => $featured])
+
+@include('partials.cta-strip', ['title' => 'Aradığınız marka listede yok mu? Sipariş edelim.', 'tire' => 'pirelli'])
 @endsection

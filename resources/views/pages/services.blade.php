@@ -1,5 +1,5 @@
 @extends('layouts.app', [
-    'title' => 'Lastik Değişimi, Balans, Rot, Tamir | Baştuğ Oto Lastik',
+    'title' => 'Lastik Değişimi, Balans, Rot, Akü, Zincir | Baştuğ Oto Lastik',
     'description' => "Karaman Tekmarsan Sanayi'de lastik değişimi, montaj, balans ayarı, rot ayarı, lastik tamiri ve lastik saklama. Baştuğ Oto Lastik: " . config('site.phone'),
 ])
 
@@ -11,6 +11,8 @@
     'image' => 'dukkan-raf-ic',
     'crumb' => [[null, 'Hizmetler']],
 ])
+
+@include('partials.trust')
 
 <nav class="jump" data-jump aria-label="Hizmetler">
     <div class="wrap jump__inner">@foreach ($services as $s)<a href="#{{ $s['slug'] }}">{{ $s['name'] }}</a>@endforeach</div>
@@ -54,14 +56,9 @@
     </div>
 </section>
 
-<section class="faq">
-    <div class="wrap faq__grid">
-        <div><p class="eyebrow">Sık sorulanlar</p><h2 class="h2" data-split>Merak edilenler</h2></div>
-        <div class="faq__list">
-            @foreach (config('site.faq') as $f)
-                <details><summary>{{ $f['q'] }}</summary><p>{{ $f['a'] }}</p></details>
-            @endforeach
-        </div>
-    </div>
-</section>
+@include('partials.reviews')
+
+@include('partials.faq-quote', ['categories' => $categories])
+
+@include('partials.location')
 @endsection

@@ -14,6 +14,8 @@
     'actions' => '<a class="btn btn--light btn--sm" href="' . e(route('contact') . '?marka=' . urlencode($brand['name'])) . '#teklif">' . e($brand['name']) . ' teklifi al</a><a class="btn btn--ghost-light btn--sm" href="tel:' . e(config('site.phone_e164')) . '">' . e(config('site.phone')) . '</a>',
 ])
 
+@include('partials.trust')
+
 <section class="story">
     <div class="wrap story__grid story__grid--brand">
         <div class="story__text">
@@ -21,6 +23,8 @@
             <p class="fill-text" data-fill>{{ $brand['text'] }}</p>
         </div>
         <div class="bfacts" data-reveal>
+            @php $ph = collect(config('site.photos'))->first(fn ($v, $k) => str_starts_with($k, $brand['slug'] . '|')); @endphp
+            @if ($ph)<img class="bfacts__tire" src="{{ asset('img/lastik/' . $ph . '.webp') }}" alt="{{ $brand['name'] }} lastik" width="220" height="220" loading="lazy">@endif
             <div><small>Menşe</small><strong>{{ $brand['country'] }}</strong></div>
             <div><small>Segment</small><strong>{{ $tier }}</strong></div>
             @if ($brand['series'])
@@ -52,6 +56,10 @@
     </div>
 </section>
 
+@include('partials.reviews')
+
+@include('partials.cta-strip', ['title' => $brand['name'] . ' lastik fiyatı için ebadınızı söyleyin.', 'tire' => ($ph ?? null) ?: 'continental'])
+
 @if ($others->isNotEmpty())
 <section class="brandlist brandlist--others">
     <div class="wrap">
@@ -71,4 +79,6 @@
     </div>
 </section>
 @endif
+
+@include('partials.location')
 @endsection

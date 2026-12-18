@@ -51,27 +51,37 @@
 @include('partials.finder')
 
 {{-- 4. Hakkımızda: gerçek dükkân fotoğrafları --}}
-<section class="about" id="hakkimizda">
-    <div class="wrap about__grid">
-        <div class="about__media" data-reveal>
-            <figure class="about__ph about__ph--a" data-parallax data-cursor="Dükkânımız">
-                @include('partials.photo', ['name' => 'dukkan-on', 'alt' => 'Baştuğ Oto Lastik dükkânının Tekmarsan Sanayi Sitesi\'ndeki ön cephesi', 'sizes' => '(max-width: 900px) 70vw, 30vw'])
+<section class="about2" id="hakkimizda" data-about>
+    <div class="about2__bg" aria-hidden="true"><span data-about-year>2002</span></div>
+    <div class="wrap about2__grid">
+        <div class="about2__media">
+            <figure class="about2__ph about2__ph--a" data-clip data-parallax data-cursor="Dükkânımız">
+                @include('partials.photo', ['name' => 'dukkan-on', 'alt' => 'Baştuğ Oto Lastik dükkânının Tekmarsan Sanayi Sitesi\'ndeki ön cephesi', 'sizes' => '(max-width: 900px) 90vw, 34vw'])
             </figure>
-            <figure class="about__ph about__ph--b" data-parallax>
-                @include('partials.photo', ['name' => 'dukkan-ic', 'alt' => 'Dükkân içinde raflarda dizili lastikler ve marka afişleri', 'sizes' => '(max-width: 900px) 50vw, 22vw'])
+            <figure class="about2__ph about2__ph--b" data-clip style="--cd: .15s" data-parallax="-0.08">
+                @include('partials.photo', ['name' => 'usta-lastik', 'alt' => 'Ustamız lastik söküp takma makinesinin başında', 'sizes' => '(max-width: 900px) 60vw, 22vw'])
             </figure>
-            <figure class="about__ph about__ph--c" data-parallax>
-                @include('partials.photo', ['name' => 'dukkan-raf-ic', 'alt' => 'Lastik ve jant rafları', 'sizes' => '(max-width: 900px) 50vw, 18vw'])
+            <figure class="about2__ph about2__ph--c" data-clip style="--cd: .3s" data-parallax="0.06">
+                @include('partials.photo', ['name' => 'lastik-cesit', 'alt' => 'Raflarda yeni lastikler', 'sizes' => '(max-width: 900px) 50vw, 18vw'])
             </figure>
-            <span class="about__badge" data-spin aria-hidden="true">
-                <svg viewBox="0 0 200 200"><defs><path id="ab-c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#ab-c">KARAMAN · TEKMARSAN SANAYİ · BAŞTUĞ OTO LASTİK ·</textPath></text></svg>
+            <span class="about__badge about2__badge" data-spin aria-hidden="true">
+                <svg viewBox="0 0 200 200"><defs><path id="ab-c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#ab-c">2002'DEN BERİ · TEKMARSAN SANAYİ · KARAMAN ·</textPath></text></svg>
                 <i>@include('partials.icon', ['n' => 'logo'])</i>
             </span>
+            <div class="about2__float" data-reveal style="--d: 3">
+                <span class="stars">@for ($s = 0; $s < 5; $s++)@include('partials.icon', ['n' => 'star'])@endfor</span>
+                <strong>{{ config('site.google.rating') }}</strong><small>{{ config('site.google.reviews') }} Google yorumu</small>
+            </div>
         </div>
-        <div class="about__text">
+        <div class="about2__text">
             <p class="eyebrow">Hakkımızda</p>
-            <h2 class="h2" data-split>{{ config('site.about.title') }}</h2>
-            <p class="fill-text fill-text--sm" data-fill>{{ config('site.about.text') }}</p>
+            <h2 class="h2" data-split><strong>2002'den beri</strong> <span class="lite">Karaman'ın lastikçisi</span></h2>
+            <p class="about2__lead" data-reveal>Baştuğ Oto Lastik, <strong>Tekmarsan Sanayi Sitesi'nde</strong> lastik satışı, montaj, balans ve tamir yapan bir esnaf dükkânı. Dükkânın başında <strong>Hasan ve Süleyman Baştuğ</strong> ustalar var; <strong>Starmaxx yetkili bayisiyiz</strong>.</p>
+            <div class="about2__stats">
+                <div data-reveal style="--d: 0"><strong><span data-countup="24">24</span><em>+</em></strong><span>yıllık esnaflık</span></div>
+                <div data-reveal style="--d: 1"><strong><span data-countup="30">30</span></strong><span>marka seçeneği</span></div>
+                <div data-reveal style="--d: 2"><strong><span data-countup="4,7">4,7</span><em>★</em></strong><span>Google puanı</span></div>
+            </div>
             <ul class="about__promises">
                 @foreach (config('site.about.promises') as $i => $p)
                     <li data-reveal style="--d: {{ $i }}"><span>@include('partials.icon', ['n' => 'check'])</span><div><strong>{{ $p['t'] }}</strong><p>{{ $p['d'] }}</p></div></li>
@@ -86,18 +96,21 @@
 </section>
 
 {{-- 5. Neden Baştuğ? --}}
-<section class="why dark">
+<section class="why dark why--fx" data-why>
+    <div class="why__glow" aria-hidden="true"></div>
+    <div class="why__grid-bg" aria-hidden="true"></div>
     <div class="wrap">
         <div class="section-head section-head--split">
             <div>
                 <p class="eyebrow eyebrow--light">Neden Baştuğ?</p>
-                <h2 class="h2" data-split>Dört sebep,<br>tek adres</h2>
+                <h2 class="h2" data-split><strong>Dört sebep,</strong><br><span class="lite">tek adres</span></h2>
             </div>
             <p class="muted-light">Karaman'da lastik alacak çok yer var. Müşterilerimizin bizi seçme sebeplerini kendi yorumlarından derledik.</p>
         </div>
         <div class="why__grid">
             @foreach (config('site.why') as $i => $w)
-                <article class="why__card" data-reveal data-tilt style="--d: {{ $i }}">
+                <article class="why__card" data-reveal data-tilt data-spot style="--d: {{ $i }}">
+                    <span class="why__ring" aria-hidden="true"></span>
                     <span class="why__no">0{{ $i + 1 }}</span>
                     <p class="why__n"><strong data-countup="{{ $w['n'] }}">{{ $w['n'] }}</strong><small>{{ $w['u'] }}</small></p>
                     <h3>{{ $w['t'] }}</h3>
@@ -113,7 +126,7 @@
     <div class="process__sticky">
         <div class="wrap process__head">
             <p class="eyebrow">Nasıl çalışıyoruz</p>
-            <h2 class="h2" data-split>Dört adımda yola</h2>
+            <h2 class="h2" data-split><strong>Dört adımda</strong> <span class="lite">yola</span></h2>
             <div class="process__bar" aria-hidden="true"><span data-hscroll-bar></span></div>
         </div>
         <div class="process__track" data-hscroll-track>
@@ -127,10 +140,19 @@
                     </div>
                 </article>
             @endforeach
-            <article class="pstep pstep--end">
-                <h3>Sıra sizde</h3>
-                <p>Ebadı yazın, fiyatı biz arayalım.</p>
-                <a class="btn btn--red" href="{{ route('contact') }}#teklif" data-magnetic>Teklif al @include('partials.icon', ['n' => 'arrow'])</a>
+            <article class="pstep pstep--end" data-quick>
+                <div class="pstep__wheel" aria-hidden="true"><img src="{{ asset('img/lastik/continental.webp') }}" alt="" width="220" height="220" loading="lazy"></div>
+                <p class="pstep__kicker">Sıra sizde · 30 saniye</p>
+                <h3>Ebadınızı yazın, <strong>fiyatı hemen söyleyelim</strong></h3>
+                <label class="quick">
+                    <span>Lastik ebadı</span>
+                    <input type="text" inputmode="text" placeholder="205/55 R16" maxlength="14" data-quick-size>
+                </label>
+                <div class="quick__chips">@foreach (['195/65 R15', '205/55 R16', '215/60 R17', '225/45 R17'] as $z)<button type="button" data-quick-chip>{{ $z }}</button>@endforeach</div>
+                <div class="quick__btns">
+                    <a class="btn btn--red" href="https://wa.me/{{ config('site.whatsapp') }}" target="_blank" rel="noopener" data-quick-wa>@include('partials.icon', ['n' => 'whatsapp']) WhatsApp'tan sor</a>
+                    <a class="btn btn--ghost-light" href="{{ route('contact') }}#teklif" data-quick-form data-base="{{ route('contact') }}">Form @include('partials.icon', ['n' => 'arrow'])</a>
+                </div>
             </article>
         </div>
     </div>
@@ -142,7 +164,7 @@
 {{-- 9. Marka şeridi --}}
 <section class="brands-band">
     <div class="wrap">
-        <p class="blur-text" data-blur>Michelin'den Lassa'ya, Pirelli'den Petlas'a: dünya markaları ve yerli üretim, bütçenize ve yolunuza göre tek çatı altında.</p>
+        <p class="blur-text blur-text--mix" data-blur><b>Michelin</b>'den <b>Lassa</b>'ya, <b>Pirelli</b>'den <b>Petlas</b>'a: <em>dünya markaları</em> ve <em>yerli üretim</em>, bütçenize ve yolunuza göre <b class="red">tek çatı altında.</b></p>
     </div>
     @php $half = (int) ceil(count($brands) / 2); @endphp
     @foreach ([array_slice($brands, 0, $half), array_slice($brands, $half)] as $row => $list)
@@ -163,7 +185,7 @@
 <section class="picker" id="lastik-sec" data-picker>
     <div class="wrap">
         <div class="picker__head">
-            <h2 class="h2" data-split>Yolunuza göre lastik</h2>
+            <h2 class="h2" data-split><strong>Yolunuza göre</strong> <span class="lite">lastik</span></h2>
             <div class="picker__tabs" role="tablist" aria-label="Lastik türleri">
                 @foreach ($categories as $i => $c)
                     <button type="button" role="tab" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" data-picker-tab="{{ $i }}">{{ $c['name'] }}</button>
@@ -183,6 +205,7 @@
             @foreach ($categories as $i => $c)
                 <div class="picker__info" data-picker-info="{{ $i }}" @if ($i) hidden @endif>
                     <div class="pcard pcard--main">
+                        <img class="pcard__tire" src="{{ asset('img/lastik/' . $c['tire'] . '.webp') }}" alt="" width="120" height="120" loading="lazy">
                         <h3>{{ $c['name'] }}</h3>
                         <p>{{ $c['short'] }}</p>
                         <a class="chip" href="{{ route('tires') }}#{{ $c['slug'] }}">Özellikler</a>
@@ -207,12 +230,13 @@
 <section class="services dark">
     <div class="wrap">
         <div class="section-head section-head--split">
-            <h2 class="h2" data-split>Söküp takmaktan fazlası</h2>
+            <h2 class="h2" data-split><strong>Söküp takmaktan</strong> <span class="lite">fazlası</span></h2>
             <a class="btn btn--ghost-light btn--sm" href="{{ route('services') }}" data-magnetic>Bütün hizmetler @include('partials.icon', ['n' => 'arrow'])</a>
         </div>
         <div class="services__grid">
             @foreach ($services as $i => $s)
-                <a class="service" href="{{ route('services') }}#{{ $s['slug'] }}" data-reveal data-tilt="5" style="--d: {{ $i % 3 }}">
+                <a class="service service--img" href="{{ route('services') }}#{{ $s['slug'] }}" data-reveal style="--d: {{ $i % 4 }}">
+                    <span class="service__bg" aria-hidden="true">@include('partials.photo', ['name' => $s['img'], 'alt' => '', 'sizes' => '(max-width: 900px) 50vw, 25vw'])</span>
                     <span class="service__no">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                     <span class="service__icon">@include('partials.icon', ['n' => $s['icon']])</span>
                     <h3>{{ $s['name'] }}</h3>
@@ -227,30 +251,8 @@
 {{-- 12. Google yorumları --}}
 @include('partials.reviews')
 
-{{-- 12b. Sık sorulanlar --}}
-<section class="faq" id="sss">
-    <div class="wrap faq__grid">
-        <div><p class="eyebrow">Sık sorulanlar</p><h2 class="h2" data-split>Merak edilenler</h2></div>
-        <div class="faq__list">
-            @foreach (config('site.faq') as $f)
-                <details><summary>{{ $f['q'] }}</summary><p>{{ $f['a'] }}</p></details>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- 13. Teklif --}}
-<section class="quote" id="teklif-al">
-    <div class="wrap quote__grid">
-        <div class="quote__intro">
-            <p class="eyebrow">Fiyat teklifi</p>
-            <h2 class="h2" data-split>Ebadı yazın,<br>fiyatı biz arayalım</h2>
-            <p class="muted">Lastiğin yanağındaki ölçüyü (ör. 205/55 R16) seçin. Bilmiyorsanız aracınızı yazmanız yeterli; uygun seçenekleri fiyatıyla size dönelim.</p>
-            <a class="size-hint" href="{{ route('tires') }}#ebat">Ebat nasıl okunur? @include('partials.icon', ['n' => 'arrow'])</a>
-        </div>
-        @include('partials.quote-form', ['categories' => $categories, 'brands' => $brands])
-    </div>
-</section>
+{{-- 12b. SSS + teklif formu yan yana --}}
+@include('partials.faq-quote', ['categories' => $categories, 'brands' => $brands])
 
 @include('partials.location')
 
@@ -258,5 +260,5 @@
 
 @push('scripts')
 <script src="{{ asset('js/vendor/three.min.js') }}" defer></script>
-<script src="{{ asset('js/tire3d.js') }}?v=6.1.0" defer></script>
+<script src="{{ asset('js/tire3d.js') }}?v=7.0.0" defer></script>
 @endpush
